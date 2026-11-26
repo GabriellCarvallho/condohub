@@ -1,0 +1,24 @@
+{% comment %}
+Dono: Gabriel (1G). Nomes de blocos CONGELADOS: titulo, conteudo, scripts.
+A 1G adiciona menu e mensagens sem renomear blocos.
+{% endcomment %}
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block titulo %}CondoHub{% endblock %}</title>
+</head>
+<body>
+  <header>
+    <strong>CondoHub</strong>
+    {% if user.is_authenticated %}
+      <span>{{ user }} ({{ user.get_papel_display }})</span>
+    {% endif %}
+  </header>
+  <main>
+    {% block conteudo %}{% endblock %}
+  </main>
+  {% block scripts %}{% endblock %}
+</body>
+</html>
