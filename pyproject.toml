@@ -9,6 +9,8 @@ dependencies = [
 
 [dependency-groups]
 dev = [
+    "coverage[toml]>=7.6",
+    "pre-commit>=4.0",
     "ruff>=0.8",
 ]
 
@@ -19,3 +21,21 @@ extend-exclude = ["*/migrations/*"]
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "B", "UP", "DJ"]
+
+[tool.coverage.run]
+source = ["."]
+omit = [
+    "*/migrations/*",
+    "*/tests/*",
+    "*/testes/*",
+    "*/test*.py",
+    "manage.py",
+    "*/settings*",
+    "*/wsgi.py",
+    "*/asgi.py",
+    "*/venv/*",
+]
+
+[tool.coverage.report]
+fail_under = 95
+show_missing = true

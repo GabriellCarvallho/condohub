@@ -3,8 +3,11 @@
 from django.contrib import admin
 from django.urls import include, path
 
+from condohub.saude import saude
+
 urlpatterns = [
     path("admin/", admin.site.urls),
+    path("saude/", saude, name="saude"),
     path("contas/", include("contas.urls")),
     path("", include("dashboard.urls")),
     path("condominio/", include("condominio.urls")),
