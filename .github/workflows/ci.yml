@@ -1,0 +1,72 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+env:
+  DJANGO_DEBUG: "0"
+  DJANGO_SECRET_KEY: ci-only-secret-key
+  DJANGO_ALLOWED_HOSTS: localhost,127.0.0.1
+
+jobs:
+  quality:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Set up uv
+        uses: astral-sh/setup-uv@v6
+        with:
+          version: "0.11.28"
+
+      - name: Install locked dependencies
+        run: uv sync --locked
+
+      - name: Run pre-commit hooks
+        run: uv run pre-commit run --all-files
+
+      - name: Validate commit messages
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [[ "${{ github.event_name }}" == "pull_request" ]]; then
+            range="${{ github.event.pull_request.base.sha }}..${{ github.event.pull_request.head.sha }}"
+          elif [[ "${{ github.event.before }}" != "0000000000000000000000000000000000000000" ]]; then
+            range="${{ github.event.before }}..${{ github.sha }}"
+          else
+            range="${{ github.sha }}^..${{ github.sha }}"
+          fi
+
+          while IFS= read -r message; do
+            printf '%s\n' "$message" > .git/COMMIT_EDITMSG
+            uv run pre-commit run conventional-pre-commit \
+              --hook-stage commit-msg \
+              --commit-msg-filename .git/COMMIT_EDITMSG
+          done < <(git log --format=%s "$range")
+
+      - name: Run tests with coverage
+        run: uv run coverage run manage.py test --noinput --shuffle 1
+
+      - name: Enforce coverage threshold
+        run: uv run coverage report
+
+      - name: Write coverage XML
+        run: uv run coverage xml
+
+      - name: Publish coverage report
+        uses: actions/upload-artifact@v4
+        with:
+          name: coverage-xml
+          path: coverage.xml
