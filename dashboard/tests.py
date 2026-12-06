@@ -2,13 +2,15 @@ from unittest import mock
 
 from django.contrib.auth.models import AnonymousUser
 from django.test import TestCase, override_settings
+from django.urls import reverse
 
 from contas.models import Papel
 from contas.painel import ProvedorContas
 from core import painel
 from core.painel import Indicador, ItemMenu
 from core.testes.contratos import ContratoAcesso, ContratoProvedor
-from core.testes.fabricas import criar_usuario
+from core.testes.fabricas import SENHA_TESTE, criar_usuario
+from core.testes.matriz_acesso import MATRIZ
 
 
 class ProvedorSoSindico:
@@ -27,7 +29,7 @@ class ProvedorSoMorador:
 
 class TesteAcessoPainel(ContratoAcesso, TestCase):
     url_name = "dashboard:inicio"
-    papeis_permitidos = set(Papel)
+    papeis_permitidos = MATRIZ["dashboard:inicio"]
 
 
 class TestePainelComProvedoresFalsos(TestCase):
@@ -152,3 +154,29 @@ class TestePaginasDeErro(TestCase):
         resposta = self.client.get("/teste/403/")
         self.assertContains(resposta, "Sair", status_code=403)
         self.assertContains(resposta, "Voltar para o painel", status_code=403)
+
+
+class TesteIntegracao1G(TestCase):
+    """Fluxo completo com login real: entra, vê o painel e o menu, sai."""
+
+    def test_fluxo_completo_por_papel(self):
+        for papel in Papel:
+            with self.subTest(papel=papel):
+                usuario = criar_usuario(papel)
+                resposta = self.client.post(
+                    reverse("contas:login"),
+                    {"username": usuario.username, "password": SENHA_TESTE},
+                    follow=True,
+                )
+                self.assertEqual(resposta.redirect_chain[-1][0], reverse("dashboard:inicio"))
+                self.assertContains(resposta, usuario.get_papel_display())
+                self.assertContains(resposta, "Painel")
+
+                resposta = self.client.post(reverse("contas:logout"), follow=True)
+                self.assertEqual(resposta.redirect_chain[-1][0], reverse("contas:login"))
+                self.assertNotContains(resposta, "Sair")
+
+    def test_todo_item_de_menu_aponta_para_url_existente(self):
+        for item in painel._menu.values():
+            with self.subTest(url_name=item.url_name):
+                reverse(item.url_name)
