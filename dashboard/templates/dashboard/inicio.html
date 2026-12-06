@@ -1,2 +1,18 @@
 {% extends "base.html" %}
-{% block conteudo %}<h1>Painel</h1><p>Em construção (parte 1G).</p>{% endblock %}
+{% block titulo %}Painel · CondoHub{% endblock %}
+{% block conteudo %}
+<h1>Painel</h1>
+{% if indicadores %}
+  <ul class="indicadores">
+    {% for indicador in indicadores %}
+      <li>
+        {% if indicador.url %}<a href="{{ indicador.url }}">{% endif %}
+        <strong>{{ indicador.valor }}</strong> {{ indicador.rotulo }}
+        {% if indicador.url %}</a>{% endif %}
+      </li>
+    {% endfor %}
+  </ul>
+{% else %}
+  <p>Nenhum indicador disponível para o seu perfil.</p>
+{% endif %}
+{% endblock %}
