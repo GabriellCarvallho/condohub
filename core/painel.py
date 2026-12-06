@@ -1,9 +1,3 @@
-"""Registro de indicadores e menu do painel.
-
-CONTRATO definido na Rodada 0 (dupla). IMPLEMENTAÇÃO: parte 1G (Gabriel).
-Até a 1G, as funções levantam NotImplementedError — ninguém chama antes da Rodada 2.
-"""
-
 from dataclasses import dataclass
 from typing import Protocol
 
@@ -22,6 +16,10 @@ class ItemMenu:
     rotulo: str
     url_name: str  # ex.: "ocorrencias:lista"
     papeis: frozenset[Papel]  # quem vê o item
+
+
+_provedores: dict[str, "ProvedorIndicadores"] = {}
+_menu: dict[str, ItemMenu] = {}
 
 
 class ProvedorIndicadores(Protocol):
@@ -43,19 +41,25 @@ def registrar_provedor(nome: str, provedor: ProvedorIndicadores) -> None:
     Erros: ValueError se `nome` já estiver registrado.
     Encerramento: o registro dura enquanto o processo durar.
     """
-    raise NotImplementedError("Parte 1G")
+    if nome in _provedores:
+        raise ValueError(f"Provedor {nome!r} já registrado.")
+    _provedores[nome] = provedor
 
 
 def registrar_menu(item: ItemMenu) -> None:
     """Mesmas regras de registrar_provedor. ValueError se url_name já estiver registrado."""
-    raise NotImplementedError("Parte 1G")
+    if item.url_name in _menu:
+        raise ValueError(f"Item de menu {item.url_name!r} já registrado.")
+    _menu[item.url_name] = item
 
 
 def provedores() -> list[tuple[str, ProvedorIndicadores]]:
     """Em ordem de registro. Bloqueia: não. Concorrência: leitura segura após a inicialização."""
-    raise NotImplementedError("Parte 1G")
+    return list(_provedores.items())
 
 
 def menu_para(usuario) -> list[ItemMenu]:
     """Itens visíveis ao papel do usuário. Anônimo → []. Bloqueia: não."""
-    raise NotImplementedError("Parte 1G")
+    if not getattr(usuario, "is_authenticated", False):
+        return []
+    return [item for item in _menu.values() if usuario.papel in item.papeis]
