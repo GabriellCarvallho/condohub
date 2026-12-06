@@ -8,6 +8,7 @@ from contas.servicos import criar_usuario as criar_conta
 from core.excecoes import DadosInvalidos
 from core.testes.fabricas import SENHA_TESTE, criar_usuario
 
+
 class TesteUsuario(TestCase):
     def test_usuario_tem_papel(self):
         usuario = criar_usuario(Papel.FUNCIONARIO)
@@ -58,7 +59,6 @@ class TesteLoginLogout(TestCase):
     def test_painel_mostra_botao_sair(self):
         self.client.force_login(criar_usuario())
         self.assertContains(self.client.get("/"), "Sair")
-
 
 
 class TesteServicoCriarUsuario(TestCase):
