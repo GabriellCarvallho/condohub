@@ -1,5 +1,3 @@
-
-
 from contas.models import Papel, Usuario
 from core.painel import Indicador
 
