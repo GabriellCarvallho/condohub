@@ -1,7 +1,7 @@
 from unittest import mock
 
 from django.contrib.auth.models import AnonymousUser
-from django.test import TestCase
+from django.test import TestCase, override_settings
 
 from contas.models import Papel
 from contas.painel import ProvedorContas
@@ -124,3 +124,31 @@ class TesteMenuRegistrado(TestCase):
             with self.subTest(papel=papel):
                 url_names = [i.url_name for i in painel.menu_para(criar_usuario(papel))]
                 self.assertIn("dashboard:inicio", url_names)
+
+
+@override_settings(ROOT_URLCONF="dashboard.urls_teste_erros")
+class TestePaginasDeErro(TestCase):
+    def setUp(self):
+        self.client.force_login(criar_usuario(Papel.MORADOR))
+
+    def test_url_inexistente_usa_404_proprio(self):
+        resposta = self.client.get("/nao-existe/")
+        self.assertEqual(resposta.status_code, 404)
+        self.assertTemplateUsed(resposta, "404.html")
+        self.assertContains(resposta, "Página não encontrada", status_code=404)
+
+    def test_nao_encontrado_do_dominio_vira_404(self):
+        resposta = self.client.get("/teste/404/")
+        self.assertEqual(resposta.status_code, 404)
+        self.assertTemplateUsed(resposta, "404.html")
+
+    def test_permissao_negada_usa_403_proprio(self):
+        resposta = self.client.get("/teste/403/")
+        self.assertEqual(resposta.status_code, 403)
+        self.assertTemplateUsed(resposta, "403.html")
+        self.assertContains(resposta, "Acesso negado", status_code=403)
+
+    def test_pagina_de_erro_mantem_menu_e_sair(self):
+        resposta = self.client.get("/teste/403/")
+        self.assertContains(resposta, "Sair", status_code=403)
+        self.assertContains(resposta, "Voltar para o painel", status_code=403)
