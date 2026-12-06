@@ -1,7 +1,3 @@
-{% comment %}
-Dono: Gabriel (1G). Nomes de blocos CONGELADOS: titulo, conteudo, scripts.
-A 1G adiciona menu e mensagens sem renomear blocos.
-{% endcomment %}
 <!DOCTYPE html>
 <html lang="pt-br">
 <head>
@@ -13,6 +9,13 @@ A 1G adiciona menu e mensagens sem renomear blocos.
   <header>
     <strong>CondoHub</strong>
     {% if user.is_authenticated %}
+      <nav aria-label="Menu principal">
+        <ul>
+          {% for item in menu %}
+            <li><a href="{% url item.url_name %}">{{ item.rotulo }}</a></li>
+          {% endfor %}
+        </ul>
+      </nav>
       <span>{{ user }} ({{ user.get_papel_display }})</span>
       <form method="post" action="{% url 'contas:logout' %}">
         {% csrf_token %}
@@ -20,6 +23,13 @@ A 1G adiciona menu e mensagens sem renomear blocos.
       </form>
     {% endif %}
   </header>
+  {% if messages %}
+    <ul class="mensagens">
+      {% for mensagem in messages %}
+        <li class="{{ mensagem.tags }}">{{ mensagem }}</li>
+      {% endfor %}
+    </ul>
+  {% endif %}
   <main>
     {% block conteudo %}{% endblock %}
   </main>

@@ -1,5 +1,6 @@
 from unittest import mock
 
+from django.contrib.auth.models import AnonymousUser
 from django.test import TestCase
 
 from contas.models import Papel
@@ -89,3 +90,37 @@ class TesteProvedorContas(ContratoProvedor, TestCase):
         for papel in (Papel.FUNCIONARIO, Papel.MORADOR):
             with self.subTest(papel=papel):
                 self.assertEqual(self.provedor.indicadores(criar_usuario(papel)), [])
+
+
+class TesteMenu(TestCase):
+    def setUp(self):
+        patcher = mock.patch.dict(painel._menu, clear=True)
+        patcher.start()
+        self.addCleanup(patcher.stop)
+        painel.registrar_menu(ItemMenu("Painel", "dashboard:inicio", frozenset(Papel)))
+        painel.registrar_menu(ItemMenu("Só síndico", "contas:login", frozenset({Papel.SINDICO})))
+
+    def test_menu_para_anonimo_e_vazio(self):
+        self.assertEqual(painel.menu_para(AnonymousUser()), [])
+
+    def test_menu_do_funcionario_nao_tem_item_do_sindico(self):
+        rotulos = [i.rotulo for i in painel.menu_para(criar_usuario(Papel.FUNCIONARIO))]
+        self.assertEqual(rotulos, ["Painel"])
+
+    def test_menu_do_sindico_tem_os_dois(self):
+        rotulos = [i.rotulo for i in painel.menu_para(criar_usuario(Papel.SINDICO))]
+        self.assertEqual(rotulos, ["Painel", "Só síndico"])
+
+    def test_menu_aparece_na_pagina(self):
+        self.client.force_login(criar_usuario(Papel.MORADOR))
+        resposta = self.client.get("/")
+        self.assertContains(resposta, '<a href="/">Painel</a>', html=True)
+        self.assertNotContains(resposta, "Só síndico")
+
+
+class TesteMenuRegistrado(TestCase):
+    def test_painel_esta_no_menu_de_todos(self):
+        for papel in Papel:
+            with self.subTest(papel=papel):
+                url_names = [i.url_name for i in painel.menu_para(criar_usuario(papel))]
+                self.assertIn("dashboard:inicio", url_names)
