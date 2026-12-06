@@ -14,6 +14,10 @@ A 1G adiciona menu e mensagens sem renomear blocos.
     <strong>CondoHub</strong>
     {% if user.is_authenticated %}
       <span>{{ user }} ({{ user.get_papel_display }})</span>
+      <form method="post" action="{% url 'contas:logout' %}">
+        {% csrf_token %}
+        <button type="submit">Sair</button>
+      </form>
     {% endif %}
   </header>
   <main>
