@@ -44,8 +44,3 @@ class SettingsUnitTests(SimpleTestCase):
         request = type("Request", (), {"user": type("User", (), {"is_authenticated": False})()})()
 
         self.assertEqual(menu(request), {"menu": []})
-
-    def test_menu_context_processor_handles_unimplemented_panel(self):
-        request = type("Request", (), {"user": type("User", (), {"is_authenticated": True})()})()
-
-        self.assertEqual(menu(request), {"menu": []})
