@@ -12,6 +12,10 @@ class ReservasConfig(AppConfig):
         from .painel import ProvedorReservas
 
         registrar_provedor("reservas", ProvedorReservas())
-        registrar_menu(ItemMenu("Áreas comuns", "reservas:areas", frozenset(Papel)))
-        registrar_menu(ItemMenu("Minhas reservas", "reservas:minhas", frozenset({Papel.MORADOR})))
-        registrar_menu(ItemMenu("Reservas", "reservas:todas", frozenset({Papel.SINDICO})))
+        registrar_menu(ItemMenu("Áreas comuns", "reservas:areas", frozenset(Papel), "Reservas"))
+        registrar_menu(
+            ItemMenu("Minhas reservas", "reservas:minhas", frozenset({Papel.MORADOR}), "Reservas")
+        )
+        registrar_menu(
+            ItemMenu("Reservas", "reservas:todas", frozenset({Papel.SINDICO}), "Reservas")
+        )

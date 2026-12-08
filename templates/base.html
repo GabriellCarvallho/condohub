@@ -19,11 +19,15 @@
           <button type="button" class="alternar" aria-controls="lateral" aria-expanded="false" aria-label="Abrir menu"></button>
         </div>
         <nav aria-label="Menu principal">
-          <ul>
-            {% for item in menu %}
-              <li{% if request.resolver_match.view_name == item.url_name %} class="ativo"{% endif %}><a href="{% url item.url_name %}">{{ item.rotulo }}</a></li>
-            {% endfor %}
-          </ul>
+          {% regroup menu by secao as grupos %}
+          {% for grupo in grupos %}
+            {% if grupo.grouper %}<div class="menu-secao" id="secao-{{ forloop.counter }}">{{ grupo.grouper }}</div>{% endif %}
+            <ul{% if grupo.grouper %} aria-labelledby="secao-{{ forloop.counter }}"{% endif %}>
+              {% for item in grupo.list %}
+                <li{% if request.resolver_match.view_name == item.url_name %} class="ativo"{% endif %}><a href="{% url item.url_name %}">{{ item.rotulo }}</a></li>
+              {% endfor %}
+            </ul>
+          {% endfor %}
         </nav>
         <div class="conta">
           <div>
@@ -63,6 +67,12 @@
     </div>
   {% if user.is_authenticated %}
     <script>
+      // Evita envio duplo: desabilita o botão depois que o formulário é enviado.
+      document.addEventListener("submit", function (evento) {
+        const botao = evento.target.querySelector('button[type="submit"]');
+        if (!botao || evento.target.method !== "post") return;
+        setTimeout(function () { botao.disabled = true; botao.classList.add("enviando"); }, 0);
+      });
       // Menu recolhível em telas pequenas.
       (function () {
         const lateral = document.getElementById("lateral");

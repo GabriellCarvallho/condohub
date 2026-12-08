@@ -14,8 +14,10 @@ class CondominioConfig(AppConfig):
 
         registrar_provedor("condominio", ProvedorCondominio())
         sindico = frozenset({Papel.SINDICO})
-        registrar_menu(ItemMenu("Apartamentos", "condominio:apartamentos", sindico))
-        registrar_menu(ItemMenu("Moradores", "condominio:moradores", sindico))
+        registrar_menu(ItemMenu("Apartamentos", "condominio:apartamentos", sindico, "Condomínio"))
+        registrar_menu(ItemMenu("Moradores", "condominio:moradores", sindico, "Condomínio"))
         registrar_menu(
-            ItemMenu("Meu cadastro", "condominio:meu_cadastro", frozenset({Papel.MORADOR}))
+            ItemMenu(
+                "Meu cadastro", "condominio:meu_cadastro", frozenset({Papel.MORADOR}), "Condomínio"
+            )
         )
