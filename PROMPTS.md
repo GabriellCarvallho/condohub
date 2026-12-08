@@ -15,3 +15,10 @@ Prompt:
 > Leia a especificação da Rodada 2 e implemente exclusivamente os apps `ocorrencias/` e `manutencao/`, com serviços, regras, views, templates, provedores, testes e concorrência compare-and-set.
 
 Resultado: aceito — implementados os apps `ocorrencias/` (HU03, HU04, HU04.5 com compare-and-set) e `manutencao/` (HU07, HU08), provedores no painel e itens de menu, validados com 108 testes passando (`--shuffle`) e 97% de cobertura.
+## 2026-12-08 — Felipe Oliveira Raimundo — rodada 3F (visitantes)
+
+Prompt:
+
+> Leia a especificação da Rodada 3 e implemente exclusivamente o app `visitantes`, com autorizações, entradas, saídas, histórico, concorrência, provedores, menu e testes.
+
+Resultado: concluído — implementada a parte 3F na branch `r3/visitantes`, com 139 testes passando, 96% de cobertura e 20 execuções consecutivas do módulo de concorrência aprovadas.
