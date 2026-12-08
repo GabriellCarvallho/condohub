@@ -1,17 +1,31 @@
 {% extends "base.html" %}
 {% block titulo %}Serviço de manutenção · CondoHub{% endblock %}
 {% block conteudo %}
-<h1>Serviço de manutenção</h1>
-<p><strong>Responsável:</strong> {{ servico.responsavel }}</p>
-{% if user.papel == "FUNCIONARIO" %}
-<form method="post">
-  {% csrf_token %}
-  {{ form.as_p }}
-  <button type="submit">Salvar</button>
-</form>
-{% else %}
-<p><strong>Descrição:</strong> {{ servico.descricao }}</p>
-<p><strong>Data:</strong> {{ servico.data|date:"d/m/Y" }}</p>
-<p><strong>Situação:</strong> {{ servico.get_situacao_display }}</p>
-{% endif %}
+<nav class="trilha" aria-label="Caminho"><a href="{% url 'manutencao:lista' %}">Manutenção</a></nav>
+<h1>{{ servico.descricao|truncatechars:60 }}</h1>
+<div class="detalhe">
+  {% if user.papel == "FUNCIONARIO" %}
+  <section class="painel-bloco" aria-labelledby="titulo-editar">
+    <h2 id="titulo-editar">Atualizar serviço</h2>
+    <form method="post">
+      {% csrf_token %}
+      {% include "_formulario.html" %}
+      <button type="submit">Salvar</button>
+    </form>
+  </section>
+  {% else %}
+  <section class="painel-bloco" aria-labelledby="titulo-descricao">
+    <h2 id="titulo-descricao">Descrição</h2>
+    <p class="texto-longo">{{ servico.descricao }}</p>
+  </section>
+  {% endif %}
+  <section class="painel-bloco" aria-labelledby="titulo-dados">
+    <h2 id="titulo-dados">Dados</h2>
+    <dl class="descricao">
+      <div><dt>Situação</dt><dd><span class="selo selo-{{ servico.situacao|lower }}">{{ servico.get_situacao_display }}</span></dd></div>
+      <div><dt>Data</dt><dd>{{ servico.data|date:"d/m/Y" }}</dd></div>
+      <div><dt>Responsável</dt><dd>{{ servico.responsavel }}</dd></div>
+    </dl>
+  </section>
+</div>
 {% endblock %}

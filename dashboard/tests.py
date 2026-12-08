@@ -180,3 +180,26 @@ class TesteIntegracao1G(TestCase):
         for item in painel._menu.values():
             with self.subTest(url_name=item.url_name):
                 reverse(item.url_name)
+
+
+class TesteMenuAgrupado(TestCase):
+    """O menu lateral mostra o título de cada seção uma vez, só para os itens visíveis."""
+
+    def test_sindico_ve_as_secoes_do_menu(self):
+        self.client.force_login(criar_usuario(Papel.SINDICO))
+        resposta = self.client.get(reverse("dashboard:inicio"))
+        for secao in ("Condomínio", "Dia a dia", "Reservas"):
+            self.assertContains(resposta, f">{secao}</div>", count=1)
+
+    def test_funcionario_nao_ve_secao_sem_itens(self):
+        self.client.force_login(criar_usuario(Papel.FUNCIONARIO))
+        resposta = self.client.get(reverse("dashboard:inicio"))
+        self.assertContains(resposta, ">Dia a dia</div>")
+        self.assertNotContains(resposta, ">Condomínio</div>")
+
+    def test_secoes_seguem_a_ordem_do_registro(self):
+        secoes = [item.secao for item in painel._menu.values()]
+        vistas = [s for i, s in enumerate(secoes) if s and s not in secoes[:i]]
+        for secao in vistas:
+            posicoes = [i for i, s in enumerate(secoes) if s == secao]
+            self.assertEqual(posicoes, list(range(posicoes[0], posicoes[-1] + 1)), secao)

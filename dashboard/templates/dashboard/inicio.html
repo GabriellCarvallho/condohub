@@ -2,17 +2,19 @@
 {% block titulo %}Painel · CondoHub{% endblock %}
 {% block conteudo %}
 <h1>Painel</h1>
+<p class="subtitulo">Olá, {{ user.first_name|default:user.username }}. Este é o resumo de hoje, {% now "l, j \d\e F" as hoje %}{{ hoje|lower }}.</p>
 {% if indicadores %}
   <ul class="indicadores">
     {% for indicador in indicadores %}
       <li>
-        {% if indicador.url %}<a href="{{ indicador.url }}">{% endif %}
-        <strong>{{ indicador.valor }}</strong> {{ indicador.rotulo }}
-        {% if indicador.url %}</a>{% endif %}
+        {% if indicador.url %}<a href="{{ indicador.url }}">{% else %}<div class="indicador">{% endif %}
+          <span class="valor">{{ indicador.valor }}</span>
+          <span class="rotulo">{{ indicador.rotulo }}</span>
+        {% if indicador.url %}</a>{% else %}</div>{% endif %}
       </li>
     {% endfor %}
   </ul>
 {% else %}
-  <p>Nenhum indicador disponível para o seu perfil.</p>
+  <p class="vazio">Nenhum indicador disponível para o seu perfil.</p>
 {% endif %}
 {% endblock %}

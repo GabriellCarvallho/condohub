@@ -12,4 +12,4 @@ class ComunicadosConfig(AppConfig):
         from .painel import ProvedorComunicados
 
         registrar_provedor("comunicados", ProvedorComunicados())
-        registrar_menu(ItemMenu("Comunicados", "comunicados:lista", frozenset(Papel)))
+        registrar_menu(ItemMenu("Comunicados", "comunicados:lista", frozenset(Papel), "Dia a dia"))

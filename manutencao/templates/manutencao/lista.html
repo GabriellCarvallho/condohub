@@ -3,14 +3,29 @@
 {% block conteudo %}
 <h1>Manutenção</h1>
 {% if user.papel == "FUNCIONARIO" %}<p><a href="{% url 'manutencao:novo' %}">Registrar serviço</a></p>{% endif %}
+{% with atual=request.GET.situacao|default:"" %}
+<nav class="abas" aria-label="Filtrar por situação">
+  <a href="{% url 'manutencao:lista' %}"{% if not atual %} aria-current="page"{% endif %}>Todos</a>
+  <a href="?situacao=PENDENTE"{% if atual == "PENDENTE" %} aria-current="page"{% endif %}>Pendentes</a>
+  <a href="?situacao=EM_ANDAMENTO"{% if atual == "EM_ANDAMENTO" %} aria-current="page"{% endif %}>Em andamento</a>
+  <a href="?situacao=CONCLUIDO"{% if atual == "CONCLUIDO" %} aria-current="page"{% endif %}>Concluídos</a>
+</nav>
+{% endwith %}
 {% if servicos %}
-<ul>
-  {% for servico in servicos %}
-  <li>
-    <a href="{% url 'manutencao:detalhe' servico.id %}">{{ servico.descricao }}</a>
-    — {{ servico.data|date:"d/m/Y" }} — {{ servico.get_situacao_display }} — {{ servico.responsavel }}
-  </li>
-  {% endfor %}
-</ul>
-{% else %}<p>Nenhum serviço encontrado.</p>{% endif %}
+<table>
+  <thead><tr><th>Serviço</th><th>Situação</th><th>Data</th><th>Responsável</th></tr></thead>
+  <tbody>
+    {% for servico in servicos %}
+    <tr>
+      <td><a class="titulo" href="{% url 'manutencao:detalhe' servico.id %}">{{ servico.descricao|truncatechars:80 }}</a></td>
+      <td><span class="selo selo-{{ servico.situacao|lower }}">{{ servico.get_situacao_display }}</span></td>
+      <td class="num">{{ servico.data|date:"d/m/Y" }}</td>
+      <td>{{ servico.responsavel }}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% else %}
+<p class="vazio">Nenhum serviço encontrado.</p>
+{% endif %}
 {% endblock %}

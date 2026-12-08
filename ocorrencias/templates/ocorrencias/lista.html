@@ -3,15 +3,29 @@
 {% block conteudo %}
 <h1>Ocorrências</h1>
 {% if user.papel == "MORADOR" %}<p><a href="{% url 'ocorrencias:nova' %}">Registrar ocorrência</a></p>{% endif %}
+{% with atual=request.GET.estado|default:"" %}
+<nav class="abas" aria-label="Filtrar por estado">
+  <a href="{% url 'ocorrencias:lista' %}"{% if not atual %} aria-current="page"{% endif %}>Todas</a>
+  <a href="?estado=ABERTA"{% if atual == "ABERTA" %} aria-current="page"{% endif %}>Abertas</a>
+  <a href="?estado=EM_ANDAMENTO"{% if atual == "EM_ANDAMENTO" %} aria-current="page"{% endif %}>Em andamento</a>
+  <a href="?estado=RESOLVIDA"{% if atual == "RESOLVIDA" %} aria-current="page"{% endif %}>Resolvidas</a>
+</nav>
+{% endwith %}
 {% if ocorrencias %}
-<ul>
-  {% for ocorrencia in ocorrencias %}
-  <li>
-    <a href="{% url 'ocorrencias:detalhe' ocorrencia.id %}">{{ ocorrencia.titulo }}</a>
-    — {{ ocorrencia.get_estado_display }} — {{ ocorrencia.aberta_em|date:"d/m/Y H:i" }}
-    {% if user.papel != "MORADOR" %}— {{ ocorrencia.autor }}{% endif %}
-  </li>
-  {% endfor %}
-</ul>
-{% else %}<p>Nenhuma ocorrência encontrada.</p>{% endif %}
+<table>
+  <thead><tr><th>Ocorrência</th><th>Situação</th><th>Aberta em</th>{% if user.papel != "MORADOR" %}<th>Autor</th>{% endif %}</tr></thead>
+  <tbody>
+    {% for ocorrencia in ocorrencias %}
+    <tr>
+      <td><a class="titulo" href="{% url 'ocorrencias:detalhe' ocorrencia.id %}">{{ ocorrencia.titulo }}</a></td>
+      <td><span class="selo selo-{{ ocorrencia.estado|lower }}">{{ ocorrencia.get_estado_display }}</span></td>
+      <td class="num">{{ ocorrencia.aberta_em|date:"d/m/Y H:i" }}</td>
+      {% if user.papel != "MORADOR" %}<td>{{ ocorrencia.autor }}</td>{% endif %}
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% else %}
+<p class="vazio">Nenhuma ocorrência encontrada.</p>
+{% endif %}
 {% endblock %}

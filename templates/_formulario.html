@@ -1,0 +1,6 @@
+{% comment %}Formulário padrão: erros gerais no topo, depois cada campo com ajuda e erro abaixo dele.{% endcomment %}
+{% if form.non_field_errors %}
+  <div class="alerta alerta-erro" role="alert">{% for erro in form.non_field_errors %}{{ erro }}{% if not forloop.last %} {% endif %}{% endfor %}</div>
+{% endif %}
+{% for campo in form.hidden_fields %}{{ campo }}{% endfor %}
+{% for campo in form.visible_fields %}{% include "_campo.html" %}{% endfor %}

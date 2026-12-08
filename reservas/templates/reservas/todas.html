@@ -16,19 +16,22 @@
 </form>
 {% if reservas %}
   <table>
-    <thead><tr><th>Área</th><th>Data</th><th>Horário</th><th>Morador</th></tr></thead>
+    <thead><tr><th>Horário</th><th>Área</th><th>Morador</th></tr></thead>
+    {% regroup reservas by data as dias %}
+    {% for dia in dias %}
     <tbody>
-      {% for reserva in reservas %}
+      <tr class="grupo"><th colspan="3" scope="colgroup">{{ dia.grouper|date:"l, d/m/Y"|capfirst }}</th></tr>
+      {% for reserva in dia.list %}
         <tr>
+          <td class="num">{{ reserva.inicio|time:"H:i" }}–{{ reserva.fim|time:"H:i" }}</td>
           <td>{{ reserva.area }}</td>
-          <td>{{ reserva.data|date:"d/m/Y" }}</td>
-          <td>{{ reserva.inicio|time:"H:i" }}–{{ reserva.fim|time:"H:i" }}</td>
           <td>{{ reserva.morador }}</td>
         </tr>
       {% endfor %}
     </tbody>
+    {% endfor %}
   </table>
 {% else %}
-  <p>Nenhuma reserva encontrada.</p>
+  <p class="vazio">Nenhuma reserva encontrada.</p>
 {% endif %}
 {% endblock %}

@@ -1,10 +1,11 @@
 {% extends "base.html" %}
 {% block titulo %}Nova reserva · CondoHub{% endblock %}
 {% block conteudo %}
+<nav class="trilha" aria-label="Caminho"><a href="{% url 'reservas:minhas' %}">Minhas reservas</a></nav>
 <h1>Nova reserva</h1>
 <form method="post" novalidate>
   {% csrf_token %}
-  {{ form.as_p }}
+  {% include "_formulario.html" %}
   {% if ocupados is not None %}
     <section aria-live="polite">
       <h2>Horários já reservados nesse dia</h2>
