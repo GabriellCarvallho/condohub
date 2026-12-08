@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block titulo %}Nova autorização · CondoHub{% endblock %}
+{% block conteudo %}
+<h1>Nova autorização de visitante</h1>
+<form method="post">
+  {% csrf_token %}
+  {{ form.as_p }}
+  <button type="submit">Autorizar visitante</button>
+</form>
+{% endblock %}

@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block titulo %}{{ titulo }} · CondoHub{% endblock %}
+{% block conteudo %}
+<h1>{{ titulo }}</h1>
+<form method="post">
+  {% csrf_token %}
+  <button type="submit">Confirmar</button>
+</form>
+{% endblock %}

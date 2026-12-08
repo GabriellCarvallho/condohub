@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block titulo %}Erro · CondoHub{% endblock %}
+{% block conteudo %}
+<h1>{{ titulo }}</h1>
+<ul>{% for campo, mensagem in erros.items %}<li>{{ mensagem }}</li>{% endfor %}</ul>
+<p><a href="{% url 'visitantes:autorizacoes' %}">Voltar</a></p>
+{% endblock %}
