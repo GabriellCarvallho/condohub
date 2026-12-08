@@ -3,14 +3,16 @@
 {% block conteudo %}
 <h1>Apartamentos</h1>
 <p><a href="{% url 'condominio:apartamento_novo' %}">Cadastrar apartamento</a></p>
+{% if apartamentos %}<p class="subtitulo">{{ apartamentos|length }} apartamento{{ apartamentos|length|pluralize }} no condomínio.</p>{% endif %}
 {% if apartamentos %}
   <table>
-    <thead><tr><th>Bloco</th><th>Número</th><th></th></tr></thead>
+    <thead><tr><th>Bloco</th><th>Número</th><th>Moradores</th><th></th></tr></thead>
     <tbody>
       {% for apto in apartamentos %}
         <tr>
           <td>{{ apto.bloco|default:"—" }}</td>
           <td>{{ apto.numero }}</td>
+          <td>{% if apto.total_moradores %}{{ apto.total_moradores }} morador{{ apto.total_moradores|pluralize:"es" }}{% else %}<span class="selo selo-off">Sem morador</span>{% endif %}</td>
           <td><a href="{% url 'condominio:apartamento_editar' apto.id %}">Editar</a></td>
         </tr>
       {% endfor %}

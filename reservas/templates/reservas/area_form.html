@@ -1,10 +1,11 @@
 {% extends "base.html" %}
 {% block titulo %}{{ titulo }} · CondoHub{% endblock %}
 {% block conteudo %}
+<nav class="trilha" aria-label="Caminho"><a href="{% url 'reservas:areas' %}">Áreas comuns</a></nav>
 <h1>{{ titulo }}</h1>
 <form method="post" novalidate>
   {% csrf_token %}
-  {{ form.as_p }}
+  {% include "_formulario.html" %}
   <button type="submit">Salvar</button>
   <a href="{% url 'reservas:areas' %}">Cancelar</a>
 </form>

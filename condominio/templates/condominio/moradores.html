@@ -15,15 +15,17 @@
 </form>
 {% if moradores %}
   <table>
-    <thead><tr><th>Nome</th><th>Apartamento</th><th>Usuário</th><th>E-mail</th><th>Telefone</th><th></th></tr></thead>
+    <thead><tr><th>Morador</th><th>Apartamento</th><th>Contato</th><th></th></tr></thead>
     <tbody>
       {% for morador in moradores %}
         <tr>
-          <td>{{ morador.usuario.first_name }}</td>
+          <td><strong>{{ morador.usuario.first_name }}</strong><span class="secundario">{{ morador.usuario.username }}</span></td>
           <td>{{ morador.apartamento }}</td>
-          <td>{{ morador.usuario.username }}</td>
-          <td>{{ morador.usuario.email|default:"—" }}</td>
-          <td>{{ morador.usuario.telefone|default:"—" }}</td>
+          <td>
+            {% if morador.usuario.email %}<a href="mailto:{{ morador.usuario.email }}">{{ morador.usuario.email }}</a>{% endif %}
+            {% if morador.usuario.telefone %}<span class="secundario">{{ morador.usuario.telefone }}</span>{% endif %}
+            {% if not morador.usuario.email and not morador.usuario.telefone %}<span class="secundario">Sem contato</span>{% endif %}
+          </td>
           <td><a href="{% url 'condominio:morador_editar' morador.pk %}">Editar</a></td>
         </tr>
       {% endfor %}

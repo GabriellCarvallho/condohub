@@ -1,10 +1,17 @@
 {% extends "base.html" %}
 {% block titulo %}{{ titulo }} · CondoHub{% endblock %}
 {% block conteudo %}
+<nav class="trilha" aria-label="Caminho"><a href="{% url 'condominio:apartamentos' %}">Apartamentos</a></nav>
 <h1>{{ titulo }}</h1>
 <form method="post">
   {% csrf_token %}
-  {{ form.as_p }}
+  {% if form.non_field_errors %}<div class="alerta alerta-erro" role="alert">{{ form.non_field_errors|join:" " }}</div>{% endif %}
+  <div class="campos-lado">
+    {% with campo=form.bloco %}{% include "_campo.html" %}{% endwith %}
+    {% with campo=form.numero %}{% include "_campo.html" %}{% endwith %}
+  </div>
+  <p class="ajuda">Bloco e número aceitam até 10 caracteres cada. Deixe o bloco vazio se o prédio não tiver blocos.</p>
+  <br>
   <button type="submit">Salvar</button>
   <a href="{% url 'condominio:apartamentos' %}">Cancelar</a>
 </form>

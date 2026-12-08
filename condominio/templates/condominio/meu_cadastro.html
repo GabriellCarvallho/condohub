@@ -3,14 +3,22 @@
 {% block conteudo %}
 <h1>Meu cadastro</h1>
 {% if morador %}
-  <dl>
-    <dt>Nome</dt><dd>{{ morador.usuario.first_name|default:morador.usuario.username }}</dd>
-    <dt>Usuário</dt><dd>{{ morador.usuario.username }}</dd>
-    <dt>E-mail</dt><dd>{{ morador.usuario.email|default:"—" }}</dd>
-    <dt>Telefone</dt><dd>{{ morador.usuario.telefone|default:"—" }}</dd>
-    <dt>Apartamento</dt><dd>{{ morador.apartamento }}</dd>
-  </dl>
-  <p class="nota">Para corrigir algum dado, procure o síndico.</p>
+  <div class="detalhe">
+    <section class="painel-bloco" aria-labelledby="titulo-pessoais">
+      <h2 id="titulo-pessoais">Dados pessoais</h2>
+      <dl class="descricao">
+        <div><dt>Nome</dt><dd>{{ morador.usuario.first_name|default:morador.usuario.username }}</dd></div>
+        <div><dt>Usuário</dt><dd>{{ morador.usuario.username }}</dd></div>
+        <div><dt>E-mail</dt><dd>{{ morador.usuario.email|default:"—" }}</dd></div>
+        <div><dt>Telefone</dt><dd>{{ morador.usuario.telefone|default:"—" }}</dd></div>
+      </dl>
+    </section>
+    <section class="painel-bloco" aria-labelledby="titulo-unidade">
+      <h2 id="titulo-unidade">Unidade</h2>
+      <dl class="descricao"><div><dt>Apartamento</dt><dd class="unidade">{{ morador.apartamento }}</dd></div></dl>
+    </section>
+  </div>
+  <p class="alerta">Para corrigir algum dado, procure o síndico.</p>
 {% else %}
   <p class="vazio">Sua conta ainda não está vinculada a um apartamento. Procure o síndico.</p>
 {% endif %}
