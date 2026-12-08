@@ -16,6 +16,14 @@ Prompt:
 
 Resultado: aceito — implementados os apps `ocorrencias/` (HU03, HU04, HU04.5 com compare-and-set) e `manutencao/` (HU07, HU08), provedores no painel e itens de menu, validados com 108 testes passando (`--shuffle`) e 97% de cobertura.
 
+## 2026-12-08 — Felipe Oliveira Raimundo — rodada 3F (visitantes)
+
+Prompt:
+
+> Leia a especificação da Rodada 3 e implemente exclusivamente o app `visitantes`, com autorizações, entradas, saídas, histórico, concorrência, provedores, menu e testes.
+
+Resultado: concluído — implementada a parte 3F na branch `r3/visitantes`, com 139 testes passando, 96% de cobertura e 20 execuções consecutivas do módulo de concorrência aprovadas.
+
 ## 2026-12-08 — Gabriel Pereira de Carvalho — rodada 2G (apartamentos, moradores e comunicados)
 
 Prompt:
@@ -31,3 +39,4 @@ Prompt:
 > Prepare a minha parte 3 (áreas comuns e reservas) do mesmo jeito da parte 2, em commits convencionais sobre ela.
 
 Resultado: aceito — implementados o cadastro e a gestão de áreas comuns pelo síndico e a reserva da HU05 com confirmação automática, recusa de sobreposição (intervalo semiaberto: horários encostados são permitidos), de término antes do início, de horário passado e de área desativada, além das telas de nova reserva (com os horários ocupados do dia), minhas reservas e todas as reservas. A concorrência foi testada com cinco moradores pedindo o mesmo horário ao mesmo tempo (só um confirma), em dez execuções seguidas. Os testes acharam um problema: o SQLite não compara maiúsculas acentuadas, e "SALÃO" passava como diferente de "salão"; a unicidade do nome passou a usar uma chave normalizada no Python. Suíte com 312 testes passando com `--shuffle` e cobertura de 99%.
+

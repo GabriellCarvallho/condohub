@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block titulo %}Visitantes presentes · CondoHub{% endblock %}
+{% block conteudo %}
+<h1>Visitantes no condomínio agora</h1>
+{% if acessos %}
+<ul>
+  {% for acesso in acessos %}
+  <li>{{ acesso.autorizacao.nome_visitante }} — {{ acesso.entrada_em|date:"d/m/Y H:i" }} — <a href="{% url 'visitantes:saida' acesso.id %}">Registrar saída</a></li>
+  {% endfor %}
+</ul>
+{% else %}<p>Nenhum visitante presente.</p>{% endif %}
+{% endblock %}

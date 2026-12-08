@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block titulo %}Histórico de acessos · CondoHub{% endblock %}
+{% block conteudo %}
+<h1>Histórico de acessos</h1>
+<form method="get">
+  {{ form.as_p }}
+  <button type="submit">Filtrar</button>
+</form>
+{% if acessos %}
+<ul>
+  {% for acesso in acessos %}
+  <li>{{ acesso.autorizacao.nome_visitante }} — {{ acesso.entrada_em|date:"d/m/Y H:i" }} — {% if acesso.saida_em %}{{ acesso.saida_em|date:"d/m/Y H:i" }}{% else %}em aberto{% endif %}</li>
+  {% endfor %}
+</ul>
+{% else %}<p>Nenhum acesso encontrado.</p>{% endif %}
+{% endblock %}
