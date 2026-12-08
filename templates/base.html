@@ -9,7 +9,7 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap">
   {% include "_estilo.html" %}
 </head>
-<body>
+<body data-app="{{ request.resolver_match.app_name }}" data-pagina="{{ request.resolver_match.view_name }}"{% block corpo_extra %}{% endblock %}>
   <a class="pular" href="#conteudo">Pular para o conteúdo</a>
   {% if user.is_authenticated %}
     <div class="app">
