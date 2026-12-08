@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block titulo %}Nova reserva · CondoHub{% endblock %}
+{% block conteudo %}
+<h1>Nova reserva</h1>
+<form method="post" novalidate>
+  {% csrf_token %}
+  {{ form.as_p }}
+  {% if ocupados is not None %}
+    <section aria-live="polite">
+      <h2>Horários já reservados nesse dia</h2>
+      {% if ocupados %}
+        <ul>
+          {% for inicio, fim in ocupados %}<li>{{ inicio|time:"H:i" }}–{{ fim|time:"H:i" }}</li>{% endfor %}
+        </ul>
+      {% else %}
+        <p>Nenhum horário reservado. O dia está livre.</p>
+      {% endif %}
+    </section>
+  {% endif %}
+  <button type="submit">Reservar</button>
+  <a href="{% url 'reservas:minhas' %}">Cancelar</a>
+</form>
+{% endblock %}
+{% block scripts %}
+<script>
+  // Ao escolher área e data, recarrega a página para mostrar os horários já ocupados.
+  (function () {
+    const area = document.getElementById("id_area");
+    const data = document.getElementById("id_data");
+    function atualizar() {
+      if (!area.value || !data.value) return;
+      window.location.search = new URLSearchParams({ area: area.value, data: data.value }).toString();
+    }
+    area.addEventListener("change", atualizar);
+    data.addEventListener("change", atualizar);
+  })();
+</script>
+{% endblock %}
