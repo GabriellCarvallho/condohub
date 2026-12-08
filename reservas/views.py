@@ -136,3 +136,19 @@ class MinhasReservasView(PapelRequeridoMixin, TemplateView):
         contexto = super().get_context_data(**kwargs)
         contexto["reservas"] = servicos.listar_reservas(self.request.user)
         return contexto
+
+
+class TodasReservasView(PapelRequeridoMixin, TemplateView):
+    papeis_permitidos = (Papel.SINDICO,)
+    template_name = "reservas/todas.html"
+
+    def get_context_data(self, **kwargs):
+        contexto = super().get_context_data(**kwargs)
+        area_id = _inteiro(self.request.GET.get("area"))
+        dia = _data(self.request.GET.get("data"))
+        contexto["reservas"] = servicos.listar_reservas(
+            self.request.user, area_id=area_id, data=dia
+        )
+        contexto["areas"] = servicos.listar_areas(self.request.user, apenas_ativas=False)
+        contexto["filtro_area"], contexto["filtro_data"] = area_id, dia
+        return contexto

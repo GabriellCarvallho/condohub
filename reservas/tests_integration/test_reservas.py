@@ -27,6 +27,11 @@ class TesteAcessoMinhas(ContratoAcesso, TestCase):
     papeis_permitidos = MATRIZ[url_name]
 
 
+class TesteAcessoTodas(ContratoAcesso, TestCase):
+    url_name = "reservas:todas"
+    papeis_permitidos = MATRIZ[url_name]
+
+
 class Base(TestCase):
     def setUp(self):
         self.sindico = criar_usuario(Papel.SINDICO)
@@ -127,6 +132,21 @@ class TesteListasDeReservas(Base):
         resposta = self.client.get(reverse("reservas:minhas"))
         self.assertContains(resposta, "10:00–11:00")
         self.assertContains(resposta, "Confirmada")
+
+    def test_sindico_ve_todas_e_filtra(self):
+        quadra = AreaComum.objects.create(nome="Quadra")
+        self.reserva_existente("10:00", "11:00")
+        Reserva.objects.create(
+            area=quadra, morador=self.morador, data=self.dia, inicio=h("15:00"), fim=h("16:00")
+        )
+        self.client.force_login(self.sindico)
+        url = reverse("reservas:todas")
+        resposta = self.client.get(url)
+        self.assertContains(resposta, "10:00–11:00")
+        self.assertContains(resposta, "15:00–16:00")
+        self.assertNotContains(self.client.get(url, {"area": quadra.pk}), "10:00–11:00")
+        outro_dia = (self.dia + timedelta(days=1)).isoformat()
+        self.assertContains(self.client.get(url, {"data": outro_dia}), "Nenhuma reserva")
 
     def test_morador_ve_atalhos_de_reserva_na_lista_de_areas(self):
         self.client.force_login(self.morador)
