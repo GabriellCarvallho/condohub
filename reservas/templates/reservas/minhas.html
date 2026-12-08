@@ -10,14 +10,14 @@
       {% for reserva in reservas %}
         <tr>
           <td>{{ reserva.area }}</td>
-          <td>{{ reserva.data|date:"d/m/Y" }}</td>
-          <td>{{ reserva.inicio|time:"H:i" }}–{{ reserva.fim|time:"H:i" }}</td>
-          <td>Confirmada</td>
+          <td class="num">{{ reserva.data|date:"d/m/Y" }}</td>
+          <td class="num">{{ reserva.inicio|time:"H:i" }}–{{ reserva.fim|time:"H:i" }}</td>
+          <td><span class="selo">Confirmada</span></td>
         </tr>
       {% endfor %}
     </tbody>
   </table>
 {% else %}
-  <p>Você ainda não tem reservas.</p>
+  <p class="vazio">Você ainda não tem reservas.</p>
 {% endif %}
 {% endblock %}

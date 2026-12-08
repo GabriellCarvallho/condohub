@@ -21,14 +21,14 @@
       {% for reserva in reservas %}
         <tr>
           <td>{{ reserva.area }}</td>
-          <td>{{ reserva.data|date:"d/m/Y" }}</td>
-          <td>{{ reserva.inicio|time:"H:i" }}–{{ reserva.fim|time:"H:i" }}</td>
+          <td class="num">{{ reserva.data|date:"d/m/Y" }}</td>
+          <td class="num">{{ reserva.inicio|time:"H:i" }}–{{ reserva.fim|time:"H:i" }}</td>
           <td>{{ reserva.morador }}</td>
         </tr>
       {% endfor %}
     </tbody>
   </table>
 {% else %}
-  <p>Nenhuma reserva encontrada.</p>
+  <p class="vazio">Nenhuma reserva encontrada.</p>
 {% endif %}
 {% endblock %}

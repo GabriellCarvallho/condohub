@@ -10,8 +10,8 @@
     <dt>Telefone</dt><dd>{{ morador.usuario.telefone|default:"—" }}</dd>
     <dt>Apartamento</dt><dd>{{ morador.apartamento }}</dd>
   </dl>
-  <p>Para corrigir algum dado, procure o síndico.</p>
+  <p class="nota">Para corrigir algum dado, procure o síndico.</p>
 {% else %}
-  <p>Sua conta ainda não está vinculada a um apartamento. Procure o síndico.</p>
+  <p class="vazio">Sua conta ainda não está vinculada a um apartamento. Procure o síndico.</p>
 {% endif %}
 {% endblock %}

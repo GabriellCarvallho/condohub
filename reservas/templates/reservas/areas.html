@@ -13,7 +13,7 @@
           <td>{{ area.nome }}</td>
           <td>{{ area.descricao|default:"—" }}</td>
           {% if eh_sindico %}
-            <td>{{ area.ativa|yesno:"Ativa,Desativada" }}</td>
+            <td><span class="selo{% if not area.ativa %} selo-off{% endif %}">{{ area.ativa|yesno:"Ativa,Desativada" }}</span></td>
             <td><a href="{% url 'reservas:area_editar' area.pk %}">Editar</a></td>
           {% endif %}
           {% if eh_morador %}<td><a href="{% url 'reservas:nova' %}?area={{ area.pk }}">Reservar</a></td>{% endif %}
@@ -22,6 +22,6 @@
     </tbody>
   </table>
 {% else %}
-  <p>Nenhuma área comum disponível.</p>
+  <p class="vazio">Nenhuma área comum disponível.</p>
 {% endif %}
 {% endblock %}
