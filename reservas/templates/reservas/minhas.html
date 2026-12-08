@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block titulo %}Minhas reservas · CondoHub{% endblock %}
+{% block conteudo %}
+<h1>Minhas reservas</h1>
+<p><a href="{% url 'reservas:nova' %}">Nova reserva</a></p>
+{% if reservas %}
+  <table>
+    <thead><tr><th>Área</th><th>Data</th><th>Horário</th><th>Situação</th></tr></thead>
+    <tbody>
+      {% for reserva in reservas %}
+        <tr>
+          <td>{{ reserva.area }}</td>
+          <td class="num">{{ reserva.data|date:"d/m/Y" }}</td>
+          <td class="num">{{ reserva.inicio|time:"H:i" }}–{{ reserva.fim|time:"H:i" }}</td>
+          <td><span class="selo">Confirmada</span></td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+{% else %}
+  <p class="vazio">Você ainda não tem reservas.</p>
+{% endif %}
+{% endblock %}

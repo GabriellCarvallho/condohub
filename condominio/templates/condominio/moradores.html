@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block titulo %}Moradores · CondoHub{% endblock %}
+{% block conteudo %}
+<h1>Moradores</h1>
+<p><a href="{% url 'condominio:morador_novo' %}">Novo morador</a></p>
+<form method="get">
+  <label for="filtro-apartamento">Apartamento</label>
+  <select name="apartamento" id="filtro-apartamento">
+    <option value="">Todos</option>
+    {% for apartamento in apartamentos %}
+      <option value="{{ apartamento.pk }}"{% if apartamento.pk == filtro %} selected{% endif %}>{{ apartamento }}</option>
+    {% endfor %}
+  </select>
+  <button type="submit">Filtrar</button>
+</form>
+{% if moradores %}
+  <table>
+    <thead><tr><th>Morador</th><th>Apartamento</th><th>Contato</th><th></th></tr></thead>
+    <tbody>
+      {% for morador in moradores %}
+        <tr>
+          <td><strong>{{ morador.usuario.first_name }}</strong><span class="secundario">{{ morador.usuario.username }}</span></td>
+          <td>{{ morador.apartamento }}</td>
+          <td>
+            {% if morador.usuario.email %}<a href="mailto:{{ morador.usuario.email }}">{{ morador.usuario.email }}</a>{% endif %}
+            {% if morador.usuario.telefone %}<span class="secundario">{{ morador.usuario.telefone }}</span>{% endif %}
+            {% if not morador.usuario.email and not morador.usuario.telefone %}<span class="secundario">Sem contato</span>{% endif %}
+          </td>
+          <td><a href="{% url 'condominio:morador_editar' morador.pk %}">Editar</a></td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+{% else %}
+  <p class="vazio">Nenhum morador encontrado.</p>
+{% endif %}
+{% endblock %}

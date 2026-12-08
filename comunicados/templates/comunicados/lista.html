@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block titulo %}Comunicados · CondoHub{% endblock %}
+{% block conteudo %}
+<h1>Comunicados</h1>
+{% if pode_publicar %}<p><a href="{% url 'comunicados:novo' %}">Novo comunicado</a></p>{% endif %}
+{% for comunicado in comunicados %}
+  <article>
+    <h2>{{ comunicado.titulo }}</h2>
+    <p><time datetime="{{ comunicado.publicado_em|date:'c' }}">Publicado em {{ comunicado.publicado_em|date:"d/m/Y \à\s H:i" }}</time> por {{ comunicado.autor }}</p>
+    <p>{{ comunicado.conteudo|linebreaksbr }}</p>
+  </article>
+{% empty %}
+  <p class="vazio">Nenhum comunicado publicado ainda.</p>
+{% endfor %}
+{% endblock %}

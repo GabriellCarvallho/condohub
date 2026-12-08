@@ -1,10 +1,12 @@
 {% extends "base.html" %}
 {% block titulo %}Novo serviço · CondoHub{% endblock %}
 {% block conteudo %}
+<nav class="trilha" aria-label="Caminho"><a href="{% url 'manutencao:lista' %}">Manutenção</a></nav>
 <h1>Registrar serviço de manutenção</h1>
 <form method="post">
   {% csrf_token %}
-  {{ form.as_p }}
+  {% include "_formulario.html" %}
   <button type="submit">Registrar</button>
+  <a href="{% url 'manutencao:lista' %}">Cancelar</a>
 </form>
 {% endblock %}

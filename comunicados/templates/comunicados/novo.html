@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block titulo %}Novo comunicado · CondoHub{% endblock %}
+{% block conteudo %}
+<nav class="trilha" aria-label="Caminho"><a href="{% url 'comunicados:lista' %}">Comunicados</a></nav>
+<h1>Novo comunicado</h1>
+<form method="post" novalidate>
+  {% csrf_token %}
+  <p class="alerta">O comunicado aparece para todos os moradores e funcionários assim que for publicado.</p>
+  {% include "_formulario.html" %}
+  <button type="submit">Publicar</button>
+  <a href="{% url 'comunicados:lista' %}">Cancelar</a>
+</form>
+{% endblock %}

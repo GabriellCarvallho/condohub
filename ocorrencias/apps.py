@@ -12,4 +12,4 @@ class OcorrenciasConfig(AppConfig):
         from .painel import ProvedorOcorrencias
 
         registrar_provedor("ocorrencias", ProvedorOcorrencias())
-        registrar_menu(ItemMenu("Ocorrências", "ocorrencias:lista", frozenset(Papel)))
+        registrar_menu(ItemMenu("Ocorrências", "ocorrencias:lista", frozenset(Papel), "Dia a dia"))

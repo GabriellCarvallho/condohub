@@ -4,35 +4,87 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{% block titulo %}CondoHub{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap">
+  {% include "_estilo.html" %}
 </head>
-<body>
-  <header>
-    <strong>CondoHub</strong>
-    {% if user.is_authenticated %}
-      <nav aria-label="Menu principal">
-        <ul>
-          {% for item in menu %}
-            <li><a href="{% url item.url_name %}">{{ item.rotulo }}</a></li>
+<body data-app="{{ request.resolver_match.app_name }}" data-pagina="{{ request.resolver_match.view_name }}"{% block corpo_extra %}{% endblock %}>
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+  {% if user.is_authenticated %}
+    <div class="app">
+      <aside class="lateral" id="lateral">
+        <div class="lateral-topo">
+          {% include "_marca.html" %}
+          <button type="button" class="alternar" aria-controls="lateral" aria-expanded="false" aria-label="Abrir menu"></button>
+        </div>
+        <nav aria-label="Menu principal">
+          {% regroup menu by secao as grupos %}
+          {% for grupo in grupos %}
+            {% if grupo.grouper %}<div class="menu-secao" id="secao-{{ forloop.counter }}">{{ grupo.grouper }}</div>{% endif %}
+            <ul{% if grupo.grouper %} aria-labelledby="secao-{{ forloop.counter }}"{% endif %}>
+              {% for item in grupo.list %}
+                <li{% if request.resolver_match.view_name == item.url_name %} class="ativo"{% endif %}><a href="{% url item.url_name %}">{{ item.rotulo }}</a></li>
+              {% endfor %}
+            </ul>
           {% endfor %}
-        </ul>
-      </nav>
-      <span>{{ user }} ({{ user.get_papel_display }})</span>
-      <form method="post" action="{% url 'contas:logout' %}">
-        {% csrf_token %}
-        <button type="submit">Sair</button>
-      </form>
-    {% endif %}
-  </header>
-  {% if messages %}
-    <ul class="mensagens">
-      {% for mensagem in messages %}
-        <li class="{{ mensagem.tags }}">{{ mensagem }}</li>
-      {% endfor %}
-    </ul>
+        </nav>
+        <div class="conta">
+          <div>
+            <div class="conta-nome">{{ user.get_full_name|default:user.username }}</div>
+            <div class="conta-papel">{{ user.get_papel_display }}</div>
+          </div>
+          <form method="post" action="{% url 'contas:logout' %}">
+            {% csrf_token %}
+            <button type="submit">Sair</button>
+          </form>
+        </div>
+      </aside>
+      <div class="trabalho">
+  {% else %}
+    <div class="entrada">
+      <aside class="entrada-marca">
+        {% include "_marca.html" %}
+        <div>
+          <h2>A administração do condomínio em um só lugar.</h2>
+          <p>Comunicados, reservas de áreas comuns, ocorrências e manutenção, cada perfil vendo só o que lhe cabe.</p>
+        </div>
+        <small>Acesso para síndico, funcionários e moradores.</small>
+      </aside>
+      <div class="entrada-form">
   {% endif %}
-  <main>
-    {% block conteudo %}{% endblock %}
-  </main>
+        {% if messages %}
+          <ul class="mensagens" role="status">
+            {% for mensagem in messages %}
+              <li class="{{ mensagem.tags }}">{{ mensagem }}</li>
+            {% endfor %}
+          </ul>
+        {% endif %}
+        <main id="conteudo">
+          {% block conteudo %}{% endblock %}
+        </main>
+      </div>
+    </div>
+  {% if user.is_authenticated %}
+    <script>
+      // Evita envio duplo: desabilita o botão depois que o formulário é enviado.
+      document.addEventListener("submit", function (evento) {
+        const botao = evento.target.querySelector('button[type="submit"]');
+        if (!botao || evento.target.method !== "post") return;
+        setTimeout(function () { botao.disabled = true; botao.classList.add("enviando"); }, 0);
+      });
+      // Menu recolhível em telas pequenas.
+      (function () {
+        const lateral = document.getElementById("lateral");
+        const botao = lateral.querySelector(".alternar");
+        botao.addEventListener("click", function () {
+          const aberta = lateral.classList.toggle("aberta");
+          botao.setAttribute("aria-expanded", aberta);
+          botao.setAttribute("aria-label", aberta ? "Fechar menu" : "Abrir menu");
+        });
+      })();
+    </script>
+  {% endif %}
   {% block scripts %}{% endblock %}
 </body>
 </html>

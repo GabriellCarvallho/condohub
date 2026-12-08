@@ -68,7 +68,16 @@ uv run python manage.py popular_demo
 2. Reserva recusada quando há sobreposição na mesma área; regra em `reservas`.
 3. Entrada de visitante recusada sem autorização válida; regra em `visitantes`.
 
-Cada recusa terá teste do caminho aceito, teste do caminho recusado e demonstração na apresentação. As histórias ainda não implementadas na `main` são US1–US10; elas serão concluídas nas rodadas descritas em [`docs/divisao.md`](docs/divisao.md).
+Cada recusa terá teste do caminho aceito, teste do caminho recusado e demonstração na apresentação. Onde cada recusa está implementada e testada:
+
+| Recusa | Regra | Testes |
+| --- | --- | --- |
+| Morador em apartamento inexistente (US1) | `condominio/servicos.py` → `cadastrar_morador` | `condominio/tests_unit/test_servicos_moradores.py`, `condominio/tests_integration/test_moradores.py` |
+| Apartamento com bloco e número repetidos (US2) | `condominio/servicos.py` → `cadastrar_apartamento`, `atualizar_apartamento` e a constraint `apartamento_bloco_numero_unico` | `condominio/tests_unit/test_servicos_apartamentos.py`, `condominio/tests_integration/test_apartamentos.py`, `condominio/tests_integration/test_autorizacao.py`, `condominio/tests_integration/test_concorrencia.py` |
+| Reserva sobreposta na mesma área ou com término antes do início (US5) | `reservas/servicos.py` → `reservar` (verificação e gravação na mesma transação, SQLite em modo `IMMEDIATE`) e a constraint `reserva_fim_depois_do_inicio` | `reservas/tests_unit/test_servicos_reservas.py`, `reservas/tests_integration/test_reservas.py`, `reservas/tests_integration/test_concorrencia.py` |
+| Morador ou funcionário publicando comunicado (US6) | `comunicados/servicos.py` → `publicar_comunicado` | `comunicados/tests_unit/test_servicos.py`, `comunicados/tests_integration/test_telas.py` |
+
+As histórias que ainda dependem de merge na `main` estão listadas na seção Estado.
 
 ## Pipeline
 
@@ -90,4 +99,15 @@ test: cobre falha de conexão no endpoint de saúde
 
 ## Estado
 
-A branch `r1/infra` implementa a infraestrutura, a esteira de qualidade, o endpoint de saúde e os testes correspondentes. As funcionalidades de domínio das rodadas seguintes permanecem pendentes até a integração das branches responsáveis.
+| História | Situação | Parte |
+| --- | --- | --- |
+| US1 — cadastro de moradores | Implementada | 2G (Gabriel) |
+| US2 — gestão de apartamentos | Implementada | 2G (Gabriel) |
+| US3 — registro de ocorrências | Implementada | 2F (Felipe) |
+| US4 — acompanhamento de ocorrências | Implementada | 2F (Felipe) |
+| US5 — reserva de áreas comuns | Implementada | 3G (Gabriel) |
+| US6 — publicação de comunicados | Implementada | 2G (Gabriel) |
+| US7 — registro de manutenção | Implementada | 2F (Felipe) |
+| US8 — acompanhamento de manutenção | Implementada | 2F (Felipe) |
+| US9 — autorização de visitantes | Pendente (branch `r3/visitantes`) | 3F (Felipe) |
+| US10 — entrada e saída de visitantes | Pendente (branch `r3/visitantes`) | 3F (Felipe) |

@@ -16,6 +16,7 @@ class ItemMenu:
     rotulo: str
     url_name: str  # ex.: "ocorrencias:lista"
     papeis: frozenset[Papel]  # quem vê o item
+    secao: str = ""  # grupo no menu lateral; vazio = sem título de grupo
 
 
 _provedores: dict[str, "ProvedorIndicadores"] = {}

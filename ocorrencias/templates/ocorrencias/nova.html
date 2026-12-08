@@ -1,10 +1,13 @@
 {% extends "base.html" %}
 {% block titulo %}Nova ocorrência · CondoHub{% endblock %}
 {% block conteudo %}
+<nav class="trilha" aria-label="Caminho"><a href="{% url 'ocorrencias:lista' %}">Ocorrências</a></nav>
 <h1>Registrar ocorrência</h1>
 <form method="post">
   {% csrf_token %}
-  {{ form.as_p }}
+  <p class="alerta">Descreva o que aconteceu, onde e desde quando. O síndico acompanha e atualiza a situação.</p>
+  {% include "_formulario.html" %}
   <button type="submit">Registrar</button>
+  <a href="{% url 'ocorrencias:lista' %}">Cancelar</a>
 </form>
 {% endblock %}

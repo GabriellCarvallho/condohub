@@ -17,5 +17,6 @@ class ManutencaoConfig(AppConfig):
                 "Manutenção",
                 "manutencao:lista",
                 frozenset({Papel.SINDICO, Papel.FUNCIONARIO}),
+                "Dia a dia",
             )
         )

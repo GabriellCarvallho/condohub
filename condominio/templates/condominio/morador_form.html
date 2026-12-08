@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block titulo %}{{ titulo }} · CondoHub{% endblock %}
+{% block conteudo %}
+<nav class="trilha" aria-label="Caminho"><a href="{% url 'condominio:moradores' %}">Moradores</a></nav>
+<h1>{{ titulo }}</h1>
+<form method="post" novalidate>
+  {% csrf_token %}
+  {% if form.non_field_errors %}<div class="alerta alerta-erro" role="alert">{{ form.non_field_errors|join:" " }}</div>{% endif %}
+  <fieldset>
+    <legend>Dados pessoais</legend>
+    {% with campo=form.nome %}{% include "_campo.html" %}{% endwith %}
+    <div class="campos-lado">
+      {% with campo=form.email %}{% include "_campo.html" %}{% endwith %}
+      {% with campo=form.telefone %}{% include "_campo.html" %}{% endwith %}
+    </div>
+  </fieldset>
+  <fieldset>
+    <legend>Unidade</legend>
+    {% with campo=form.apartamento %}{% include "_campo.html" %}{% endwith %}
+  </fieldset>
+  {% if form.username %}
+  <fieldset>
+    <legend>Acesso ao sistema</legend>
+    <div class="campos-lado">
+      {% with campo=form.username %}{% include "_campo.html" %}{% endwith %}
+      {% with campo=form.senha_inicial %}{% include "_campo.html" %}{% endwith %}
+    </div>
+    <p class="ajuda">Entregue o usuário e a senha ao morador. A senha precisa de pelo menos 8 caracteres e não pode ser comum.</p>
+    <br>
+  </fieldset>
+  {% endif %}
+  <button type="submit">Salvar</button>
+  <a href="{% url 'condominio:moradores' %}">Cancelar</a>
+</form>
+{% endblock %}
