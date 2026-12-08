@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block titulo %}Novo comunicado · CondoHub{% endblock %}
+{% block conteudo %}
+<h1>Novo comunicado</h1>
+<form method="post" novalidate>
+  {% csrf_token %}
+  {{ form.as_p }}
+  <button type="submit">Publicar</button>
+  <a href="{% url 'comunicados:lista' %}">Cancelar</a>
+</form>
+{% endblock %}
