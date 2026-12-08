@@ -76,3 +76,13 @@ class TesteServicosApartamento(TestCase):
         self.assertEqual([str(a) for a in listar_apartamentos(self.sindico)], ["A 101", "A 202"])
         with self.assertRaises(PermissaoNegada):
             listar_apartamentos(criar_usuario(Papel.FUNCIONARIO))
+
+    def test_bloco_e_numero_longos_demais(self):
+        with self.assertRaises(DadosInvalidos) as ctx:
+            cadastrar_apartamento(self.sindico, "1" * 11, bloco="B" * 11)
+        self.assertEqual(set(ctx.exception.erros), {"numero", "bloco"})
+        self.assertFalse(Apartamento.objects.exists())
+
+    def test_limite_de_dez_caracteres_e_aceito(self):
+        apto = cadastrar_apartamento(self.sindico, "1" * 10, bloco="B" * 10)
+        self.assertEqual(len(apto.numero), 10)

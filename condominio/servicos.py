@@ -7,12 +7,21 @@ from contas.models import Papel, Usuario
 from core.excecoes import DadosInvalidos, NaoEncontrado
 from core.permissoes import exigir_papel
 
+TAMANHO_MAXIMO = 10  # o SQLite não respeita max_length, então o limite é checado aqui
+
 
 def _normalizar(bloco: str, numero: str) -> tuple[str, str]:
     bloco = (bloco or "").strip().upper()
     numero = (numero or "").strip().upper()
+    erros: dict[str, str] = {}
     if not numero:
-        raise DadosInvalidos({"numero": "Obrigatório."})
+        erros["numero"] = "Obrigatório."
+    elif len(numero) > TAMANHO_MAXIMO:
+        erros["numero"] = f"Use no máximo {TAMANHO_MAXIMO} caracteres."
+    if len(bloco) > TAMANHO_MAXIMO:
+        erros["bloco"] = f"Use no máximo {TAMANHO_MAXIMO} caracteres."
+    if erros:
+        raise DadosInvalidos(erros)
     return bloco, numero
 
 
