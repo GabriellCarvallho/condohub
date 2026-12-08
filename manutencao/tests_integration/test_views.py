@@ -47,9 +47,9 @@ class ManutencaoViewIntegrationTests(TestCase):
         self.assertEqual(response.status_code, 403)
 
     def test_filter_and_invalid_filter(self):
-        pendente = registrar_servico(self.funcionario, "Pendente", date(2026, 12, 5))
+        pendente = registrar_servico(self.funcionario, "Limpar as calhas", date(2026, 12, 5))
         concluido = registrar_servico(
-            self.funcionario, "Concluído", date(2026, 12, 6), SituacaoServico.CONCLUIDO
+            self.funcionario, "Pintar a garagem", date(2026, 12, 6), SituacaoServico.CONCLUIDO
         )
         self.client.force_login(self.sindico)
 
