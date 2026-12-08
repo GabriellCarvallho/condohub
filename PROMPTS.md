@@ -23,3 +23,11 @@ Prompt:
 > Faça toda a minha parte 2 (apartamentos, moradores e comunicados) a partir do que já está na `main`, seguindo o padrão do projeto, em vários commits convencionais que eu vou enviar aos poucos.
 
 Resultado: aceito com ajustes — mantidos o modelo `Apartamento`, os serviços, as telas de apartamentos e o teste de concorrência que eu já tinha enviado; acrescentados o modelo `Morador`, o cadastro de morador com conta e vínculo na mesma transação, `apartamento_do_morador()` para a parte de visitantes, as telas de moradores, "Meu cadastro" e comunicados no mesmo estilo das minhas views, os indicadores do painel e os testes separados em unitários e de integração (incluindo autorização conferindo o banco). Corrigidos dois problemas achados pelos testes: bloco e número acima de 10 caracteres eram aceitos (o SQLite não respeita `max_length`) e a lista de apartamentos perdia a ordem ao contar moradores. Suíte com 235 testes passando com `--shuffle` e cobertura de 98%.
+
+## 2026-12-08 — Gabriel Pereira de Carvalho — rodada 3G (áreas comuns e reservas)
+
+Prompt:
+
+> Prepare a minha parte 3 (áreas comuns e reservas) do mesmo jeito da parte 2, em commits convencionais sobre ela.
+
+Resultado: aceito — implementados o cadastro e a gestão de áreas comuns pelo síndico e a reserva da HU05 com confirmação automática, recusa de sobreposição (intervalo semiaberto: horários encostados são permitidos), de término antes do início, de horário passado e de área desativada, além das telas de nova reserva (com os horários ocupados do dia), minhas reservas e todas as reservas. A concorrência foi testada com cinco moradores pedindo o mesmo horário ao mesmo tempo (só um confirma), em dez execuções seguidas. Os testes acharam um problema: o SQLite não compara maiúsculas acentuadas, e "SALÃO" passava como diferente de "salão"; a unicidade do nome passou a usar uma chave normalizada no Python. Suíte com 312 testes passando com `--shuffle` e cobertura de 99%.

@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block titulo %}Áreas comuns · CondoHub{% endblock %}
+{% block conteudo %}
+<h1>Áreas comuns</h1>
+{% if eh_sindico %}<p><a href="{% url 'reservas:area_nova' %}">Nova área</a></p>{% endif %}
+{% if eh_morador %}<p><a href="{% url 'reservas:nova' %}">Fazer reserva</a></p>{% endif %}
+{% if areas %}
+  <table>
+    <thead><tr><th>Área</th><th>Descrição</th>{% if eh_sindico %}<th>Situação</th><th></th>{% endif %}{% if eh_morador %}<th></th>{% endif %}</tr></thead>
+    <tbody>
+      {% for area in areas %}
+        <tr>
+          <td>{{ area.nome }}</td>
+          <td>{{ area.descricao|default:"—" }}</td>
+          {% if eh_sindico %}
+            <td>{{ area.ativa|yesno:"Ativa,Desativada" }}</td>
+            <td><a href="{% url 'reservas:area_editar' area.pk %}">Editar</a></td>
+          {% endif %}
+          {% if eh_morador %}<td><a href="{% url 'reservas:nova' %}?area={{ area.pk }}">Reservar</a></td>{% endif %}
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+{% else %}
+  <p>Nenhuma área comum disponível.</p>
+{% endif %}
+{% endblock %}
