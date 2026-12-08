@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block titulo %}Serviço de manutenção · CondoHub{% endblock %}
+{% block conteudo %}
+<h1>Serviço de manutenção</h1>
+<p><strong>Responsável:</strong> {{ servico.responsavel }}</p>
+{% if user.papel == "FUNCIONARIO" %}
+<form method="post">
+  {% csrf_token %}
+  {{ form.as_p }}
+  <button type="submit">Salvar</button>
+</form>
+{% else %}
+<p><strong>Descrição:</strong> {{ servico.descricao }}</p>
+<p><strong>Data:</strong> {{ servico.data|date:"d/m/Y" }}</p>
+<p><strong>Situação:</strong> {{ servico.get_situacao_display }}</p>
+{% endif %}
+{% endblock %}

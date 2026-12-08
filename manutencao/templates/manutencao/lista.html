@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block titulo %}Manutenção · CondoHub{% endblock %}
+{% block conteudo %}
+<h1>Manutenção</h1>
+{% if user.papel == "FUNCIONARIO" %}<p><a href="{% url 'manutencao:novo' %}">Registrar serviço</a></p>{% endif %}
+{% if servicos %}
+<ul>
+  {% for servico in servicos %}
+  <li>
+    <a href="{% url 'manutencao:detalhe' servico.id %}">{{ servico.descricao }}</a>
+    — {{ servico.data|date:"d/m/Y" }} — {{ servico.get_situacao_display }} — {{ servico.responsavel }}
+  </li>
+  {% endfor %}
+</ul>
+{% else %}<p>Nenhum serviço encontrado.</p>{% endif %}
+{% endblock %}

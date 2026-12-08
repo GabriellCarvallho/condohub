@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block titulo %}{{ ocorrencia.titulo }} · CondoHub{% endblock %}
+{% block conteudo %}
+<h1>{{ ocorrencia.titulo }}</h1>
+<p><strong>Autor:</strong> {{ ocorrencia.autor }}</p>
+<p><strong>Aberta em:</strong> {{ ocorrencia.aberta_em|date:"d/m/Y H:i" }}</p>
+<p><strong>Estado:</strong> {{ ocorrencia.get_estado_display }}</p>
+<p>{{ ocorrencia.descricao }}</p>
+{% if user.papel == "SINDICO" %}
+<h2>Atualizar estado</h2>
+<form method="post">
+  {% csrf_token %}
+  {{ form.as_p }}
+  <button type="submit">Salvar</button>
+</form>
+{% endif %}
+{% endblock %}
