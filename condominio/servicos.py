@@ -5,7 +5,7 @@ from condominio.excecoes import ApartamentoDuplicado, ApartamentoInexistente
 from condominio.models import Apartamento, Morador
 from contas.models import Papel, Usuario
 from contas.servicos import criar_usuario
-from core.excecoes import DadosInvalidos, NaoEncontrado
+from core.excecoes import DadosInvalidos, NaoEncontrado, PermissaoNegada
 from core.permissoes import exigir_papel
 
 TAMANHO_MAXIMO = 10  # o SQLite não respeita max_length, então o limite é checado aqui
@@ -198,3 +198,18 @@ def meu_cadastro(usuario: Usuario) -> Morador:
         return Morador.objects.select_related("usuario", "apartamento").get(usuario=usuario)
     except Morador.DoesNotExist as erro:
         raise NaoEncontrado("Sua conta ainda não está vinculada a um apartamento.") from erro
+
+
+def apartamento_do_morador(usuario: Usuario) -> Apartamento:
+    """CONTRATO USADO PELA 3F (visitantes). Congelado: mudar exige acordo da dupla.
+
+    Devolve o apartamento vinculado ao morador. Visitantes usa para vincular a autorização
+    ao apartamento sem confiar no formulário (HU09.2, HU09.4).
+    Bloqueia: sim (1 SELECT). Concorrência: só leitura, segura.
+    Erros: PermissaoNegada se o usuário não é morador (inclusive anônimo ou inativo);
+           NaoEncontrado se o morador não tem vínculo.
+    Encerramento: sem efeito.
+    """
+    if getattr(usuario, "papel", None) != Papel.MORADOR:
+        raise PermissaoNegada("Apenas moradores têm apartamento vinculado.")
+    return meu_cadastro(usuario).apartamento
