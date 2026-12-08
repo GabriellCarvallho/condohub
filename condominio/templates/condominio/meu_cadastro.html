@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block titulo %}Meu cadastro · CondoHub{% endblock %}
+{% block conteudo %}
+<h1>Meu cadastro</h1>
+{% if morador %}
+  <dl>
+    <dt>Nome</dt><dd>{{ morador.usuario.first_name|default:morador.usuario.username }}</dd>
+    <dt>Usuário</dt><dd>{{ morador.usuario.username }}</dd>
+    <dt>E-mail</dt><dd>{{ morador.usuario.email|default:"—" }}</dd>
+    <dt>Telefone</dt><dd>{{ morador.usuario.telefone|default:"—" }}</dd>
+    <dt>Apartamento</dt><dd>{{ morador.apartamento }}</dd>
+  </dl>
+  <p>Para corrigir algum dado, procure o síndico.</p>
+{% else %}
+  <p>Sua conta ainda não está vinculada a um apartamento. Procure o síndico.</p>
+{% endif %}
+{% endblock %}
