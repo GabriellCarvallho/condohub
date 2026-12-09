@@ -386,7 +386,9 @@
   fieldset + fieldset { border-top: 1px solid var(--linha); padding-top: 20px; }
   legend { float: left; width: 100%; font-weight: 700; font-size: 15px; margin-bottom: 14px; padding: 0; }
   legend + * { clear: both; }
-  .campo { display: grid; gap: 6px; margin-bottom: 18px; }
+  .campo { display: grid; gap: 6px; margin-bottom: 18px; align-content: start; }
+  .campo-marcar label { display: inline-flex; align-items: center; gap: 8px; font-weight: 500; cursor: pointer; }
+  .campo-marcar input { width: 18px; height: 18px; margin: 0; accent-color: var(--primaria); }
   .campos-lado { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 0 16px; }
   .opcional { color: var(--suave); font-weight: 400; }
   .ajuda { margin: 0; color: var(--suave); font-size: 13px; }

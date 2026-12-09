@@ -97,3 +97,10 @@ class TesteRotuloOpcional(TestCase):
         self.client.force_login(criar_usuario(Papel.SINDICO))
         resposta = self.client.get(reverse("reservas:area_nova"))
         self.assertContains(resposta, "(opcional)", count=1)
+
+    def test_caixa_aceita_reservas_tem_rotulo_ao_lado_sem_opcional(self):
+        self.client.force_login(criar_usuario(Papel.SINDICO))
+        area = AreaComum.objects.create(nome="Quadra")
+        resposta = self.client.get(reverse("reservas:area_editar", kwargs={"pk": area.pk}))
+        self.assertContains(resposta, 'class="campo campo-marcar"')
+        self.assertContains(resposta, "(opcional)", count=1)
