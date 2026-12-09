@@ -1,3 +1,4 @@
+from django.contrib import messages
 from django.contrib.auth.decorators import login_required
 from django.shortcuts import redirect, render
 
@@ -39,6 +40,7 @@ def novo(request):
         except DadosInvalidos as erro:
             _adicionar_erros(form, erro)
         else:
+            messages.success(request, "Serviço registrado.")
             return redirect("manutencao:lista")
     return render(request, "manutencao/novo.html", {"form": form})
 
@@ -59,5 +61,6 @@ def detalhe(request, servico_id):
         except DadosInvalidos as erro:
             _adicionar_erros(form, erro)
         else:
+            messages.success(request, "Serviço atualizado.")
             return redirect("manutencao:detalhe", servico_id=servico_id)
     return render(request, "manutencao/detalhe.html", {"servico": servico, "form": form})

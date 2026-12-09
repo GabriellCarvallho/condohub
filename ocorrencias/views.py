@@ -1,3 +1,4 @@
+from django.contrib import messages
 from django.contrib.auth.decorators import login_required
 from django.shortcuts import redirect, render
 
@@ -38,6 +39,7 @@ def nova(request):
         except DadosInvalidos as erro:
             _adicionar_erros(form, erro)
         else:
+            messages.success(request, "Ocorrência registrada.")
             return redirect("ocorrencias:lista")
     return render(request, "ocorrencias/nova.html", {"form": form})
 
@@ -60,6 +62,7 @@ def detalhe(request, ocorrencia_id):
         except DadosInvalidos as erro:
             _adicionar_erros(form, erro)
         else:
+            messages.success(request, f"Situação alterada para {ocorrencia.get_estado_display()}.")
             return redirect("ocorrencias:detalhe", ocorrencia_id=ocorrencia.pk)
     return render(
         request,
