@@ -7,7 +7,7 @@ from .models import AreaComum
 
 class AreaForm(forms.Form):
     nome = forms.CharField(label="Nome", max_length=80)
-    descricao = forms.CharField(label="Descrição (opcional)", widget=forms.Textarea, required=False)
+    descricao = forms.CharField(label="Descrição", widget=forms.Textarea, required=False)
 
 
 class AreaEdicaoForm(AreaForm):
