@@ -13,15 +13,34 @@ class VisitantesConfig(AppConfig):
 
         registrar_provedor("visitantes", ProvedorVisitantes())
         registrar_menu(
-            ItemMenu("Autorizações de visitantes", "visitantes:autorizacoes", frozenset(Papel))
+            ItemMenu(
+                "Autorizações de visitantes",
+                "visitantes:autorizacoes",
+                frozenset(Papel),
+                "Portaria",
+            )
         )
         registrar_menu(
-            ItemMenu("Nova autorização", "visitantes:autorizacao_nova", frozenset({Papel.MORADOR}))
+            ItemMenu(
+                "Nova autorização",
+                "visitantes:autorizacao_nova",
+                frozenset({Papel.MORADOR}),
+                "Portaria",
+            )
+        )
+        registrar_menu(
+            ItemMenu(
+                "Visitantes presentes",
+                "visitantes:presentes",
+                frozenset({Papel.SINDICO, Papel.FUNCIONARIO}),
+                "Portaria",
+            )
         )
         registrar_menu(
             ItemMenu(
                 "Histórico de acessos",
                 "visitantes:historico",
                 frozenset({Papel.SINDICO, Papel.FUNCIONARIO}),
+                "Portaria",
             )
         )

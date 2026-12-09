@@ -4,16 +4,20 @@
 <h1>Autorizações de visitantes</h1>
 {% if user.papel == "MORADOR" %}<p><a href="{% url 'visitantes:autorizacao_nova' %}">Nova autorização</a></p>{% endif %}
 {% if autorizacoes %}
-<ul>
-  {% for autorizacao in autorizacoes %}
-  <li>
-    {{ autorizacao.nome_visitante }} — {{ autorizacao.data_prevista|date:"d/m/Y" }}
-    — apto. {{ autorizacao.apartamento }}
-    {% if user.papel != "MORADOR" %}
-      — <a href="{% url 'visitantes:entrada' autorizacao.id %}">Registrar entrada</a>
-    {% endif %}
-  </li>
-  {% endfor %}
-</ul>
-{% else %}<p>Nenhuma autorização encontrada.</p>{% endif %}
+<table>
+  <thead><tr><th>Visitante</th><th>Data prevista</th><th>Apartamento</th>{% if user.papel != "MORADOR" %}<th></th>{% endif %}</tr></thead>
+  <tbody>
+    {% for autorizacao in autorizacoes %}
+    <tr>
+      <td><strong>{{ autorizacao.nome_visitante }}</strong></td>
+      <td class="num">{{ autorizacao.data_prevista|date:"d/m/Y" }}</td>
+      <td>{{ autorizacao.apartamento }}</td>
+      {% if user.papel != "MORADOR" %}<td><a href="{% url 'visitantes:entrada' autorizacao.id %}">Registrar entrada</a></td>{% endif %}
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% else %}
+<p class="vazio">Nenhuma autorização encontrada.</p>
+{% endif %}
 {% endblock %}

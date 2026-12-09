@@ -1,9 +1,16 @@
 {% extends "base.html" %}
 {% block titulo %}{{ titulo }} · CondoHub{% endblock %}
 {% block conteudo %}
+{% if acao == "saida" %}
+<nav class="trilha" aria-label="Caminho"><a href="{% url 'visitantes:presentes' %}">Visitantes presentes</a></nav>
+{% else %}
+<nav class="trilha" aria-label="Caminho"><a href="{% url 'visitantes:autorizacoes' %}">Autorizações de visitantes</a></nav>
+{% endif %}
 <h1>{{ titulo }}</h1>
 <form method="post">
   {% csrf_token %}
+  <p class="alerta">{% if acao == "saida" %}A saída será registrada com a data e a hora de agora.{% else %}A entrada será registrada com a data e a hora de agora.{% endif %}</p>
   <button type="submit">Confirmar</button>
+  <a href="{% if acao == 'saida' %}{% url 'visitantes:presentes' %}{% else %}{% url 'visitantes:autorizacoes' %}{% endif %}">Cancelar</a>
 </form>
 {% endblock %}
