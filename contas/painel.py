@@ -1,3 +1,5 @@
+from django.urls import reverse
+
 from contas.models import Papel, Usuario
 from core.painel import Indicador
 
@@ -7,4 +9,5 @@ class ProvedorContas:
         if usuario.papel != Papel.SINDICO:
             return []
         total = Usuario.objects.filter(papel=Papel.MORADOR, is_active=True).count()
-        return [Indicador(rotulo="Moradores cadastrados", valor=total)]
+        url = reverse("condominio:moradores")
+        return [Indicador(rotulo="Moradores cadastrados", valor=total, url=url)]

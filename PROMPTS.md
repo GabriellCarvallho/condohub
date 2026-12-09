@@ -48,3 +48,11 @@ Prompt:
 
 Resultado: concluído — `visitantes` passou a usar `condominio.Apartamento` e `apartamento_do_morador` reais, o comando `popular_demo` ficou idempotente, os ensaios E5–E8 foram adicionados e a documentação foi atualizada.
 
+## 2026-12-09 — Felipe Oliveira Raimundo — ajustes finais de UI
+
+Prompt:
+
+> Inspecione e corrija os problemas finais de interface e navegação no painel, edição de moradores, nova reserva e templates gerais, sem alterar contratos de serviço.
+
+Resultado: concluído — corrigidos o card de moradores, o fluxo “Editar contato”, a preservação da data na nova reserva e revisadas as navegações e validações da interface.
+

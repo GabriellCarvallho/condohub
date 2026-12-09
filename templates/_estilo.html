@@ -113,6 +113,8 @@
   a[href^="/reservas/areas"] { --icone: var(--i-arvore); }
   a[href^="/reservas/minhas"], a[href^="/reservas/todas"] { --icone: var(--i-calendario); }
   a[href^="/visitantes"] { --icone: var(--i-porta); }
+  a[href^="/visitantes/presentes"] { --icone: var(--i-pessoas); }
+  a[href^="/visitantes/historico"] { --icone: var(--i-relogio); }
 
   .conta { border-top: 1px solid var(--lateral-2); padding: 16px 10px 0; display: grid; gap: 12px; }
   .conta-nome { color: var(--lateral-forte); font-weight: 600; line-height: 1.3; }
@@ -331,6 +333,8 @@
   td > a:only-child { --icone: var(--i-lapis); display: inline-flex; align-items: center; gap: 6px; }
   td > a:only-child::before { width: 15px; height: 15px; }
   td > a[href*="area="] { --icone: var(--i-calendario); }
+  td > a[href*="/entrada/"] { --icone: var(--i-entrar); }
+  td > a[href*="/saida/"] { --icone: var(--i-sair); }
   .vazio { --icone: var(--i-caixa); display: flex; flex-direction: column; align-items: center; gap: 10px; }
   .vazio::before { width: 36px; height: 36px; background: var(--campo-borda-hover); }
   .mensagens li { --icone: var(--i-ok-circulo); display: flex; align-items: center; gap: 10px; }

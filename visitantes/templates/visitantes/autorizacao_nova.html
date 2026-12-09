@@ -1,10 +1,13 @@
 {% extends "base.html" %}
 {% block titulo %}Nova autorização · CondoHub{% endblock %}
 {% block conteudo %}
+<nav class="trilha" aria-label="Caminho"><a href="{% url 'visitantes:autorizacoes' %}">Autorizações de visitantes</a></nav>
 <h1>Nova autorização de visitante</h1>
-<form method="post">
+<form method="post" novalidate>
   {% csrf_token %}
-  {{ form.as_p }}
+  <p class="alerta">A autorização fica no seu apartamento e vale só para a data escolhida. A portaria registra a entrada e a saída.</p>
+  {% include "_formulario.html" %}
   <button type="submit">Autorizar visitante</button>
+  <a href="{% url 'visitantes:autorizacoes' %}">Cancelar</a>
 </form>
 {% endblock %}

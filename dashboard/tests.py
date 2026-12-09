@@ -86,7 +86,9 @@ class TesteProvedorContas(ContratoProvedor, TestCase):
         criar_usuario(Papel.MORADOR)
         criar_usuario(Papel.MORADOR, is_active=False)
         indicadores = self.provedor.indicadores(criar_usuario(Papel.SINDICO))
-        self.assertEqual(indicadores, [Indicador("Moradores cadastrados", 2)])
+        self.assertEqual(
+            indicadores, [Indicador("Moradores cadastrados", 2, "/condominio/moradores/")]
+        )
 
     def test_outros_papeis_nao_veem(self):
         for papel in (Papel.FUNCIONARIO, Papel.MORADOR):

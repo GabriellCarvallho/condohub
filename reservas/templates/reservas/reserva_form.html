@@ -29,8 +29,13 @@
     const area = document.getElementById("id_area");
     const data = document.getElementById("id_data");
     function atualizar() {
-      if (!area.value || !data.value) return;
-      window.location.search = new URLSearchParams({ area: area.value, data: data.value }).toString();
+      const consultaAtual = new URLSearchParams(window.location.search);
+      const dataSelecionada = data.value || consultaAtual.get("data") || "";
+      if (!area.value || !dataSelecionada) return;
+      const consulta = new URLSearchParams();
+      consulta.set("area", area.value);
+      consulta.set("data", dataSelecionada);
+      window.location.assign(`${window.location.pathname}?${consulta.toString()}`);
     }
     area.addEventListener("change", atualizar);
     data.addEventListener("change", atualizar);

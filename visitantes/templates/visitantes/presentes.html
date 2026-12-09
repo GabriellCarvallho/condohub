@@ -3,10 +3,20 @@
 {% block conteudo %}
 <h1>Visitantes no condomínio agora</h1>
 {% if acessos %}
-<ul>
-  {% for acesso in acessos %}
-  <li>{{ acesso.autorizacao.nome_visitante }} — {{ acesso.entrada_em|date:"d/m/Y H:i" }} — <a href="{% url 'visitantes:saida' acesso.id %}">Registrar saída</a></li>
-  {% endfor %}
-</ul>
-{% else %}<p>Nenhum visitante presente.</p>{% endif %}
+<table>
+  <thead><tr><th>Visitante</th><th>Apartamento</th><th>Entrada</th><th></th></tr></thead>
+  <tbody>
+    {% for acesso in acessos %}
+    <tr>
+      <td><strong>{{ acesso.autorizacao.nome_visitante }}</strong></td>
+      <td>{{ acesso.autorizacao.apartamento }}</td>
+      <td class="num">{{ acesso.entrada_em|date:"d/m/Y H:i" }}</td>
+      <td><a href="{% url 'visitantes:saida' acesso.id %}">Registrar saída</a></td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% else %}
+<p class="vazio">Nenhum visitante presente.</p>
+{% endif %}
 {% endblock %}

@@ -3,14 +3,25 @@
 {% block conteudo %}
 <h1>Histórico de acessos</h1>
 <form method="get">
-  {{ form.as_p }}
+  {% for campo in form %}<label for="{{ campo.id_for_label }}">{{ campo.label }}</label>{{ campo }}{% endfor %}
   <button type="submit">Filtrar</button>
 </form>
+{% if form.errors %}<div class="alerta alerta-erro" role="alert">{% for campo in form %}{{ campo.errors|join:" " }} {% endfor %}</div>{% endif %}
 {% if acessos %}
-<ul>
-  {% for acesso in acessos %}
-  <li>{{ acesso.autorizacao.nome_visitante }} — {{ acesso.entrada_em|date:"d/m/Y H:i" }} — {% if acesso.saida_em %}{{ acesso.saida_em|date:"d/m/Y H:i" }}{% else %}em aberto{% endif %}</li>
-  {% endfor %}
-</ul>
-{% else %}<p>Nenhum acesso encontrado.</p>{% endif %}
+<table>
+  <thead><tr><th>Visitante</th><th>Apartamento</th><th>Entrada</th><th>Saída</th></tr></thead>
+  <tbody>
+    {% for acesso in acessos %}
+    <tr>
+      <td><strong>{{ acesso.autorizacao.nome_visitante }}</strong></td>
+      <td>{{ acesso.autorizacao.apartamento }}</td>
+      <td class="num">{{ acesso.entrada_em|date:"d/m/Y H:i" }}</td>
+      <td class="num">{% if acesso.saida_em %}{{ acesso.saida_em|date:"d/m/Y H:i" }}{% else %}<span class="selo selo-em_andamento">No condomínio</span>{% endif %}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% else %}
+<p class="vazio">Nenhum acesso encontrado.</p>
+{% endif %}
 {% endblock %}

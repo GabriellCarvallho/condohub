@@ -105,3 +105,24 @@ class VisitantesViewsTests(TestCase):
         )
         self.assertContains(response, "Histórico")
         self.assertEqual(self.client.get(reverse("visitantes:presentes")).status_code, 200)
+
+
+class VisitantesInterfaceTests(TestCase):
+    def test_portaria_no_menu_com_visitantes_presentes_para_funcionario(self):
+        self.client.force_login(criar_usuario(Papel.FUNCIONARIO))
+        resposta = self.client.get(reverse("dashboard:inicio"))
+        self.assertContains(resposta, ">Portaria</div>", count=1)
+        self.assertContains(resposta, ">Visitantes presentes</a>")
+
+    def test_morador_nao_ve_visitantes_presentes_no_menu(self):
+        self.client.force_login(criar_usuario(Papel.MORADOR))
+        resposta = self.client.get(reverse("dashboard:inicio"))
+        self.assertNotContains(resposta, ">Visitantes presentes</a>")
+
+    def test_filtro_do_historico_mantem_as_datas_no_campo(self):
+        self.client.force_login(criar_usuario(Papel.SINDICO))
+        resposta = self.client.get(
+            reverse("visitantes:historico"), {"inicio": "2026-12-01", "fim": "2026-12-09"}
+        )
+        self.assertContains(resposta, 'value="2026-12-01"')
+        self.assertContains(resposta, 'value="2026-12-09"')
