@@ -13,7 +13,7 @@ from visitantes.excecoes import (
     EntradaNaoPermitida,
     SaidaSemEntrada,
 )
-from visitantes.models import Apartamento, AutorizacaoVisita, RegistroAcesso
+from visitantes.models import AutorizacaoVisita, RegistroAcesso
 from visitantes.servicos import (
     autorizar_visitante,
     historico_acessos,
@@ -22,6 +22,7 @@ from visitantes.servicos import (
     registrar_saida,
     visitantes_presentes,
 )
+from visitantes.tests_unit.apoio import criar_apartamento
 
 
 class VisitantesServiceTests(TestCase):
@@ -30,8 +31,8 @@ class VisitantesServiceTests(TestCase):
         self.outro_morador = criar_usuario(Papel.MORADOR)
         self.funcionario = criar_usuario(Papel.FUNCIONARIO)
         self.sindico = criar_usuario(Papel.SINDICO)
-        self.apartamento = Apartamento.objects.create(bloco="A", numero="101", morador=self.morador)
-        self.outro_apartamento = Apartamento.objects.create(bloco="B", numero="202")
+        self.apartamento = criar_apartamento("A", "101", morador=self.morador)
+        self.outro_apartamento = criar_apartamento("B", "202")
         self.agora = timezone.make_aware(datetime(2026, 12, 8, 10, 0))
 
     @patch("visitantes.servicos.apartamento_do_morador")

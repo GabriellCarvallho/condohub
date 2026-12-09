@@ -4,22 +4,10 @@ from django.db import IntegrityError, transaction
 from django.db.models import QuerySet
 from django.utils import timezone
 
+from condominio.servicos import apartamento_do_morador
 from contas.models import Papel, Usuario
 from core.excecoes import NaoEncontrado
 from core.permissoes import exigir_papel
-
-try:
-    from condominio.servicos import apartamento_do_morador
-except ImportError:
-
-    def apartamento_do_morador(ator: Usuario):
-        from .models import Apartamento
-
-        try:
-            return Apartamento.objects.get(morador=ator)
-        except Apartamento.DoesNotExist as exc:
-            raise NaoEncontrado({"apartamento": "Morador sem apartamento cadastrado."}) from exc
-
 
 from .excecoes import (
     AutorizacaoInvalida,

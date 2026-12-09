@@ -6,8 +6,9 @@ from contas.models import Papel
 from core.painel import Indicador
 from core.testes.contratos import ContratoProvedor
 from core.testes.fabricas import criar_usuario
-from visitantes.models import Apartamento, AutorizacaoVisita, RegistroAcesso
+from visitantes.models import AutorizacaoVisita, RegistroAcesso
 from visitantes.painel import ProvedorVisitantes
+from visitantes.tests_unit.apoio import criar_apartamento
 
 
 class VisitantesProviderContractTests(ContratoProvedor, TestCase):
@@ -19,7 +20,7 @@ class VisitantesProviderTests(TestCase):
     def test_provider_reports_present_and_future_authorizations(self):
         morador = criar_usuario(Papel.MORADOR)
         funcionario = criar_usuario(Papel.FUNCIONARIO)
-        apartamento = Apartamento.objects.create(bloco="A", numero="101", morador=morador)
+        apartamento = criar_apartamento("A", "101", morador=morador)
         autorizacao = AutorizacaoVisita.objects.create(
             nome_visitante="Visitante",
             data_prevista=date.today(),

@@ -5,7 +5,8 @@ from django.urls import reverse
 
 from contas.models import Papel
 from core.testes.fabricas import criar_usuario
-from visitantes.models import Apartamento, AutorizacaoVisita, RegistroAcesso
+from visitantes.models import AutorizacaoVisita, RegistroAcesso
+from visitantes.tests_unit.apoio import criar_apartamento
 
 
 class VisitantesViewsTests(TestCase):
@@ -14,8 +15,8 @@ class VisitantesViewsTests(TestCase):
         self.outro_morador = criar_usuario(Papel.MORADOR)
         self.funcionario = criar_usuario(Papel.FUNCIONARIO)
         self.sindico = criar_usuario(Papel.SINDICO)
-        self.apartamento = Apartamento.objects.create(bloco="A", numero="101", morador=self.morador)
-        self.outro_apartamento = Apartamento.objects.create(bloco="B", numero="202")
+        self.apartamento = criar_apartamento("A", "101", morador=self.morador)
+        self.outro_apartamento = criar_apartamento("B", "202")
 
     def test_post_ignores_forged_apartment_and_creates_server_apartment(self):
         self.client.force_login(self.morador)
@@ -69,7 +70,7 @@ class VisitantesViewsTests(TestCase):
             apartamento=self.apartamento,
             autorizado_por=self.morador,
         )
-        other_apartment = Apartamento.objects.create(bloco="C", numero="303")
+        other_apartment = criar_apartamento("C", "303")
         other = AutorizacaoVisita.objects.create(
             nome_visitante="Outro",
             data_prevista=date.today(),
