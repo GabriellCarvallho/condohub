@@ -21,6 +21,9 @@ class ReservaForm(forms.Form):
         empty_label="Selecione…",
         error_messages={"invalid_choice": "Área indisponível."},
     )
-    data = forms.DateField(label="Data", widget=forms.DateInput(attrs={"type": "date"}))
+    data = forms.DateField(
+        label="Data",
+        widget=forms.DateInput(format="%Y-%m-%d", attrs={"type": "date"}),
+    )
     inicio = forms.TimeField(label="Início", widget=forms.TimeInput(attrs={"type": "time"}))
     fim = forms.TimeField(label="Término", widget=forms.TimeInput(attrs={"type": "time"}))

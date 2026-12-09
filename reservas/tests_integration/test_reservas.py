@@ -109,6 +109,12 @@ class TesteNovaReserva(Base):
         resposta = self.client.get(url, {"area": self.salao.pk, "data": outro_dia})
         self.assertContains(resposta, "O dia está livre")
 
+    def test_area_e_data_na_url_preservam_a_data_do_campo(self):
+        resposta = self.client.get(
+            reverse("reservas:nova"), {"area": self.salao.pk, "data": self.dia.isoformat()}
+        )
+        self.assertContains(resposta, f'value="{self.dia.isoformat()}"')
+
     def test_parametros_invalidos_na_url_nao_quebram(self):
         for consulta in (
             {"area": "x", "data": "y"},

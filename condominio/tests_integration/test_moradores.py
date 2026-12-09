@@ -122,9 +122,15 @@ class TesteTelasMoradores(TestCase):
         self.assertEqual(Morador.objects.count(), 1)
 
     def test_editar(self):
-        morador = criar_morador(self.apto, first_name="Ana")
+        morador = criar_morador(
+            self.apto, first_name="Ana", email="ana@exemplo.com", telefone="9999-0000"
+        )
         url = reverse("condominio:morador_editar", args=[morador.pk])
-        self.assertContains(self.client.get(url), 'value="Ana"')
+        resposta_inicial = self.client.get(url)
+        self.assertContains(resposta_inicial, "Editar contato")
+        self.assertContains(resposta_inicial, 'value="Ana"')
+        self.assertContains(resposta_inicial, 'value="ana@exemplo.com"')
+        self.assertContains(resposta_inicial, 'value="9999-0000"')
         resposta = self.client.post(url, dados_morador(self.apto, nome="Ana Souza"), follow=True)
         self.assertContains(resposta, "atualizado.")
         morador.usuario.refresh_from_db()
