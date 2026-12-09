@@ -45,9 +45,11 @@ uv run pre-commit run --all-files
 
 A barreira de cobertura é `fail_under = 95`; migrations, testes, `manage.py`, settings, WSGI, ASGI e ambientes virtuais ficam fora da medição conforme a especificação.
 
-## Contas de demonstração
+## Contas e dados de demonstração
 
-Após a integração do comando `popular_demo`, as contas previstas são:
+O comando `popular_demo` é idempotente: pode ser executado novamente sem duplicar
+contas, apartamentos, áreas, comunicados, ocorrências, serviços, reservas ou acessos.
+Ele cria as contas, apartamentos, áreas comuns e dados necessários para a apresentação:
 
 | Papel | Usuário | Senha |
 | --- | --- | --- |
@@ -61,6 +63,8 @@ Carga prevista:
 ```bash
 uv run python manage.py popular_demo
 ```
+
+As contas de demonstração usam a senha `CondoHub123!`:
 
 ## Recusas que devem ser demonstradas
 
@@ -109,5 +113,12 @@ test: cobre falha de conexão no endpoint de saúde
 | US6 — publicação de comunicados | Implementada | 2G (Gabriel) |
 | US7 — registro de manutenção | Implementada | 2F (Felipe) |
 | US8 — acompanhamento de manutenção | Implementada | 2F (Felipe) |
-| US9 — autorização de visitantes | Pendente (branch `r3/visitantes`) | 3F (Felipe) |
-| US10 — entrada e saída de visitantes | Pendente (branch `r3/visitantes`) | 3F (Felipe) |
+| US9 — autorização de visitantes | Implementada | 3F (Felipe) |
+| US10 — entrada e saída de visitantes | Implementada | 3F (Felipe) |
+
+## Ensaios de ponta a ponta
+
+- E5: dois moradores registram ocorrências; cada um vê apenas as próprias e o síndico altera o estado.
+- E6: funcionário registra serviços; síndico filtra os concluídos e abre o detalhe.
+- E7: morador autoriza visitante; funcionário registra entrada e saída; síndico consulta o histórico.
+- E8: cada papel acessa o painel e vê apenas os indicadores permitidos.

@@ -40,3 +40,11 @@ Prompt:
 
 Resultado: aceito — implementados o cadastro e a gestão de áreas comuns pelo síndico e a reserva da HU05 com confirmação automática, recusa de sobreposição (intervalo semiaberto: horários encostados são permitidos), de término antes do início, de horário passado e de área desativada, além das telas de nova reserva (com os horários ocupados do dia), minhas reservas e todas as reservas. A concorrência foi testada com cinco moradores pedindo o mesmo horário ao mesmo tempo (só um confirma), em dez execuções seguidas. Os testes acharam um problema: o SQLite não compara maiúsculas acentuadas, e "SALÃO" passava como diferente de "salão"; a unicidade do nome passou a usar uma chave normalizada no Python. Suíte com 312 testes passando com `--shuffle` e cobertura de 99%.
 
+## 2026-12-08 — Felipe Oliveira Raimundo — integração final da rodada 3F
+
+Prompt:
+
+> Integre a parte 2 na `main`, remova os fallbacks provisórios de `visitantes`, crie `popular_demo`, implemente os ensaios E5, E6, E7 e E8 e atualize a documentação.
+
+Resultado: concluído — `visitantes` passou a usar `condominio.Apartamento` e `apartamento_do_morador` reais, o comando `popular_demo` ficou idempotente, os ensaios E5–E8 foram adicionados e a documentação foi atualizada.
+
