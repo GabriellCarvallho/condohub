@@ -153,7 +153,7 @@ def morador_editar(request, morador_id: int):
             messages.success(request, f"Morador {morador.usuario} atualizado.")
             return redirect("condominio:moradores")
     return render(
-        request, "condominio/morador_form.html", {"form": form, "titulo": "Editar contato"}
+        request, "condominio/morador_form.html", {"form": form, "titulo": "Editar morador"}
     )
 
 

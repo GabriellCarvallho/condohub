@@ -127,7 +127,7 @@ class TesteTelasMoradores(TestCase):
         )
         url = reverse("condominio:morador_editar", args=[morador.pk])
         resposta_inicial = self.client.get(url)
-        self.assertContains(resposta_inicial, "Editar contato")
+        self.assertContains(resposta_inicial, "Editar morador")
         self.assertContains(resposta_inicial, 'value="Ana"')
         self.assertContains(resposta_inicial, 'value="ana@exemplo.com"')
         self.assertContains(resposta_inicial, 'value="9999-0000"')
@@ -149,6 +149,13 @@ class TesteTelasMoradores(TestCase):
     def test_editar_inexistente_da_404(self):
         url = reverse("condominio:morador_editar", args=[9999])
         self.assertEqual(self.client.get(url).status_code, 404)
+
+    def test_contato_na_lista_e_texto_e_so_editar_e_link(self):
+        criar_morador(self.apto, first_name="Ana", email="ana@exemplo.com")
+        resposta = self.client.get(reverse("condominio:moradores"))
+        self.assertContains(resposta, "ana@exemplo.com")
+        self.assertNotContains(resposta, "mailto:")
+        self.assertContains(resposta, ">Editar</a>", count=1)
 
     def test_lista_e_filtro_por_apartamento(self):
         criar_morador(self.apto, first_name="Ana")
