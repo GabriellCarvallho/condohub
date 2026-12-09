@@ -4,14 +4,14 @@
 <h1>Visitantes no condomínio agora</h1>
 {% if acessos %}
 <table>
-  <thead><tr><th>Visitante</th><th>Apartamento</th><th>Entrada</th><th></th></tr></thead>
+  <thead><tr><th>Visitante</th><th>Apartamento</th><th>Entrada</th>{% if user.papel == "FUNCIONARIO" %}<th></th>{% endif %}</tr></thead>
   <tbody>
     {% for acesso in acessos %}
     <tr>
       <td><strong>{{ acesso.autorizacao.nome_visitante }}</strong></td>
       <td>{{ acesso.autorizacao.apartamento }}</td>
       <td class="num">{{ acesso.entrada_em|date:"d/m/Y H:i" }}</td>
-      <td><a href="{% url 'visitantes:saida' acesso.id %}">Registrar saída</a></td>
+      {% if user.papel == "FUNCIONARIO" %}<td><a href="{% url 'visitantes:saida' acesso.id %}">Registrar saída</a></td>{% endif %}
     </tr>
     {% endfor %}
   </tbody>
