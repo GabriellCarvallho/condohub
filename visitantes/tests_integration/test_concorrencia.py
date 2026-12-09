@@ -7,8 +7,9 @@ from django.test import TransactionTestCase
 from contas.models import Papel
 from core.testes.fabricas import criar_usuario
 from visitantes.excecoes import EntradaJaAberta, SaidaSemEntrada
-from visitantes.models import Apartamento, AutorizacaoVisita, RegistroAcesso
+from visitantes.models import AutorizacaoVisita, RegistroAcesso
 from visitantes.servicos import registrar_entrada, registrar_saida
+from visitantes.tests_unit.apoio import criar_apartamento
 
 
 class VisitantesConcurrencyTests(TransactionTestCase):
@@ -17,7 +18,7 @@ class VisitantesConcurrencyTests(TransactionTestCase):
     def setUp(self):
         self.morador = criar_usuario(Papel.MORADOR)
         self.funcionarios = [criar_usuario(Papel.FUNCIONARIO) for _ in range(2)]
-        apartamento = Apartamento.objects.create(bloco="A", numero="101", morador=self.morador)
+        apartamento = criar_apartamento("A", "101", morador=self.morador)
         self.autorizacao = AutorizacaoVisita.objects.create(
             nome_visitante="Concorrente",
             data_prevista=date.today(),

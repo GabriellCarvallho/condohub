@@ -2,33 +2,7 @@ from django.conf import settings
 from django.db import models
 from django.utils import timezone
 
-try:
-    from condominio.models import Apartamento
-except ImportError:
-
-    class Apartamento(models.Model):
-        """Fallback mínimo enquanto o contrato de 2G não está na main."""
-
-        bloco = models.CharField(max_length=10, blank=True, default="")
-        numero = models.CharField(max_length=10)
-        morador = models.OneToOneField(
-            settings.AUTH_USER_MODEL,
-            on_delete=models.PROTECT,
-            null=True,
-            blank=True,
-            related_name="apartamento_fallback",
-        )
-
-        class Meta:
-            constraints = [
-                models.UniqueConstraint(
-                    fields=["bloco", "numero"],
-                    name="visitantes_apartamento_bloco_numero_unico",
-                )
-            ]
-
-        def __str__(self) -> str:
-            return f"{self.bloco} {self.numero}".strip()
+from condominio.models import Apartamento
 
 
 class AutorizacaoVisita(models.Model):
