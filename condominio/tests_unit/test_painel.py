@@ -19,16 +19,7 @@ class TesteProvedorCondominio(ContratoProvedor, TestCase):
         Morador.objects.create(usuario=criar_usuario(Papel.MORADOR), apartamento=ocupado)
         indicadores = self.provedor.indicadores(criar_usuario(Papel.SINDICO))
         valores = {i.rotulo: i.valor for i in indicadores}
-        self.assertEqual(
-            valores,
-            {
-                "Apartamentos cadastrados": 2,
-                "Moradores cadastrados": 1,
-                "Apartamentos sem morador": 1,
-            },
-        )
-        moradores = [i for i in indicadores if i.rotulo == "Moradores cadastrados"]
-        self.assertEqual(moradores[0].url, "/condominio/moradores/")
+        self.assertEqual(valores, {"Apartamentos cadastrados": 2, "Apartamentos sem morador": 1})
 
     def test_morador_ve_o_proprio_apartamento(self):
         apto = Apartamento.objects.create(bloco="B", numero="7")

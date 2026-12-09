@@ -19,11 +19,6 @@ class ProvedorCondominio:
             return [
                 Indicador("Apartamentos cadastrados", Apartamento.objects.count(), url),
                 Indicador(
-                    "Moradores cadastrados",
-                    Morador.objects.count(),
-                    reverse("condominio:moradores"),
-                ),
-                Indicador(
                     "Apartamentos sem morador",
                     Apartamento.objects.filter(moradores__isnull=True).count(),
                     url,
