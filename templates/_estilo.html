@@ -361,7 +361,8 @@
     -webkit-mask: var(--icone) center / contain no-repeat; mask: var(--icone) center / contain no-repeat;
   }
   .trilha a:hover { color: var(--primaria); }
-  .abas { display: flex; gap: 4px; margin: 0 0 16px; border-bottom: 1px solid var(--linha); overflow-x: auto; }
+  .abas { display: flex; gap: 4px; margin: 0 0 16px; border-bottom: 1px solid var(--linha); overflow-x: auto; scrollbar-width: none; }
+  .abas::-webkit-scrollbar { display: none; }
   .abas a {
     padding: 10px 14px; margin-bottom: -1px; border-bottom: 2px solid transparent;
     color: var(--suave); font-weight: 600; font-size: 14px; text-decoration: none; white-space: nowrap;
@@ -435,14 +436,19 @@
     main > h1 { margin-bottom: 12px; font-size: 24px; }
     main > .subtitulo { margin: -4px 0 20px; }
     main > h1 + p:has(> a:only-child) { grid-column: 1; margin-bottom: 20px; justify-self: start; }
-    main > table { display: block; overflow-x: auto; }
-    th, td { padding: 11px 14px; white-space: nowrap; }
+    th, td { padding: 11px 12px; }
+    td.num { white-space: nowrap; }
     main > dl { grid-template-columns: 1fr; }
     .detalhe { grid-template-columns: 1fr; }
     dl > dt { border-bottom: 0; padding-bottom: 0; }
     .entrada { grid-template-columns: 1fr; }
     .entrada-marca { padding: 24px; gap: 24px; }
     .entrada-marca h2 { font-size: 24px; }
+  }
+  /* Celular: a tabela rola de lado em vez de espremer as colunas */
+  @media (max-width: 560px) {
+    main > table { display: block; overflow-x: auto; }
+    th, td { white-space: nowrap; }
   }
   @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 </style>
