@@ -126,3 +126,34 @@ class VisitantesInterfaceTests(TestCase):
         )
         self.assertContains(resposta, 'value="2026-12-01"')
         self.assertContains(resposta, 'value="2026-12-09"')
+
+
+class AcoesDaPortariaTests(TestCase):
+    """Só o funcionário registra entrada e saída; o síndico só consulta."""
+
+    def setUp(self):
+        self.funcionario = criar_usuario(Papel.FUNCIONARIO)
+        self.sindico = criar_usuario(Papel.SINDICO)
+        morador = criar_usuario(Papel.MORADOR)
+        apartamento = criar_apartamento("A", "101", morador=morador)
+        autorizacao = AutorizacaoVisita.objects.create(
+            apartamento=apartamento,
+            nome_visitante="Visitante",
+            data_prevista=date.today(),
+            autorizado_por=morador,
+        )
+        RegistroAcesso.objects.create(autorizacao=autorizacao, entrada_por=self.funcionario)
+
+    def test_sindico_nao_ve_links_de_entrada_e_saida(self):
+        self.client.force_login(self.sindico)
+        self.assertNotContains(
+            self.client.get(reverse("visitantes:autorizacoes")), "Registrar entrada"
+        )
+        self.assertNotContains(self.client.get(reverse("visitantes:presentes")), "Registrar saída")
+
+    def test_funcionario_ve_links_de_entrada_e_saida(self):
+        self.client.force_login(self.funcionario)
+        self.assertContains(
+            self.client.get(reverse("visitantes:autorizacoes")), "Registrar entrada"
+        )
+        self.assertContains(self.client.get(reverse("visitantes:presentes")), "Registrar saída")

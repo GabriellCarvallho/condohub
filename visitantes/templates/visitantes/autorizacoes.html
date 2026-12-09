@@ -5,14 +5,14 @@
 {% if user.papel == "MORADOR" %}<p><a href="{% url 'visitantes:autorizacao_nova' %}">Nova autorização</a></p>{% endif %}
 {% if autorizacoes %}
 <table>
-  <thead><tr><th>Visitante</th><th>Data prevista</th><th>Apartamento</th>{% if user.papel != "MORADOR" %}<th></th>{% endif %}</tr></thead>
+  <thead><tr><th>Visitante</th><th>Data prevista</th><th>Apartamento</th>{% if user.papel == "FUNCIONARIO" %}<th></th>{% endif %}</tr></thead>
   <tbody>
     {% for autorizacao in autorizacoes %}
     <tr>
       <td><strong>{{ autorizacao.nome_visitante }}</strong></td>
       <td class="num">{{ autorizacao.data_prevista|date:"d/m/Y" }}</td>
       <td>{{ autorizacao.apartamento }}</td>
-      {% if user.papel != "MORADOR" %}<td><a href="{% url 'visitantes:entrada' autorizacao.id %}">Registrar entrada</a></td>{% endif %}
+      {% if user.papel == "FUNCIONARIO" %}<td><a href="{% url 'visitantes:entrada' autorizacao.id %}">Registrar entrada</a></td>{% endif %}
     </tr>
     {% endfor %}
   </tbody>

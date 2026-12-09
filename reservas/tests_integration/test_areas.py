@@ -90,3 +90,17 @@ class TesteTelasAreas(TestCase):
     def test_lista_vazia(self):
         self.client.force_login(criar_usuario(Papel.FUNCIONARIO))
         self.assertContains(self.client.get(reverse("reservas:areas")), "Nenhuma área comum")
+
+
+class TesteRotuloOpcional(TestCase):
+    def test_descricao_marcada_como_opcional_uma_vez(self):
+        self.client.force_login(criar_usuario(Papel.SINDICO))
+        resposta = self.client.get(reverse("reservas:area_nova"))
+        self.assertContains(resposta, "(opcional)", count=1)
+
+    def test_caixa_aceita_reservas_tem_rotulo_ao_lado_sem_opcional(self):
+        self.client.force_login(criar_usuario(Papel.SINDICO))
+        area = AreaComum.objects.create(nome="Quadra")
+        resposta = self.client.get(reverse("reservas:area_editar", kwargs={"pk": area.pk}))
+        self.assertContains(resposta, 'class="campo campo-marcar"')
+        self.assertContains(resposta, "(opcional)", count=1)

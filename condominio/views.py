@@ -38,12 +38,13 @@ def apartamento_novo(request):
     form = ApartamentoForm(request.POST or None)
     if request.method == "POST" and form.is_valid():
         try:
-            cadastrar_apartamento(
+            apartamento = cadastrar_apartamento(
                 request.user, form.cleaned_data["numero"], bloco=form.cleaned_data["bloco"]
             )
         except DadosInvalidos as erro:
             _adicionar_erros(form, erro)
         else:
+            messages.success(request, f"Apartamento {apartamento} cadastrado.")
             return redirect("condominio:apartamentos")
     return render(
         request, "condominio/apartamento_form.html", {"form": form, "titulo": "Novo apartamento"}
@@ -63,7 +64,7 @@ def apartamento_editar(request, apartamento_id: int):
     )
     if request.method == "POST" and form.is_valid():
         try:
-            atualizar_apartamento(
+            apartamento = atualizar_apartamento(
                 request.user,
                 apartamento_id,
                 form.cleaned_data["numero"],
@@ -72,6 +73,7 @@ def apartamento_editar(request, apartamento_id: int):
         except DadosInvalidos as erro:
             _adicionar_erros(form, erro)
         else:
+            messages.success(request, f"Apartamento {apartamento} atualizado.")
             return redirect("condominio:apartamentos")
     return render(
         request,

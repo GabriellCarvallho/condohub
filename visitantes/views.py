@@ -1,5 +1,6 @@
 from datetime import date
 
+from django.contrib import messages
 from django.contrib.auth.decorators import login_required
 from django.shortcuts import redirect, render
 
@@ -56,6 +57,7 @@ def autorizacao_nova(request):
         except DadosInvalidos as erro:
             _adicionar_erros(form, erro)
         else:
+            messages.success(request, "Visitante autorizado.")
             return redirect("visitantes:autorizacoes")
     return render(request, "visitantes/autorizacao_nova.html", {"form": form})
 
@@ -73,6 +75,7 @@ def entrada(request, autorizacao_id):
                 {"erros": erro.erros, "titulo": "Registrar entrada"},
                 status=400,
             )
+        messages.success(request, "Entrada registrada.")
         return redirect("visitantes:autorizacoes")
     return render(
         request,
@@ -94,6 +97,7 @@ def saida(request, registro_id):
                 {"erros": erro.erros, "titulo": "Registrar saída"},
                 status=400,
             )
+        messages.success(request, "Saída registrada.")
         return redirect("visitantes:presentes")
     return render(
         request,
